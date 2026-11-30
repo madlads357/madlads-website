@@ -3,11 +3,11 @@ import type { ComponentProps, ReactNode } from "react";
 
 // Mirrors the Figma "Button" component set.
 const styles = {
-  primary: "bg-accent text-white hover:bg-ink",
-  secondary: "border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white",
-  inverse: "bg-white text-ink hover:bg-ink hover:text-white",
-  "inverse-red": "bg-white text-ink hover:bg-accent hover:text-white",
-  "inverse-outline": "border-[1.5px] border-white text-white hover:bg-white hover:text-ink",
+  primary: "bg-accent text-white hover:bg-ink hover:text-on-ink",
+  secondary: "border-[1.5px] border-ink text-ink hover:bg-ink hover:text-on-ink",
+  inverse: "bg-white text-night hover:bg-night hover:text-white",
+  "inverse-red": "bg-white text-night hover:bg-accent hover:text-white",
+  "inverse-outline": "border-[1.5px] border-white text-white hover:bg-white hover:text-night",
 } as const;
 
 export type ButtonVariant = keyof typeof styles;

@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { ScrollToTopOnNavigate } from "@/components/ScrollToTopOnNavigate";
 import { introDecideScript } from "@/components/intro/Intro";
+import { THEME_SCRIPT } from "@/lib/theme";
 import { siteUrl } from "@/lib/site-url";
 import { links } from "@/data/site";
 
@@ -43,12 +44,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
       <head>
+        {/* Dark mode, if the visitor turned it on: applied before the first paint (components/ThemeToggle.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Decides before the first paint whether the homepage intro plays (components/intro). */}
         <script dangerouslySetInnerHTML={{ __html: introDecideScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:p-3">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:p-3 focus:text-night">
           Skip to content
         </a>
         <ScrollToTopOnNavigate />

@@ -324,7 +324,7 @@ export function MadLadsExplorer() {
               type="button"
               onClick={() => setQuick(key)}
               aria-pressed={quick === key}
-              className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all ${quick === key ? "bg-ink text-white" : "bg-surface text-ink ring-1 ring-line hover:ring-ink"
+              className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all ${quick === key ? "bg-ink text-on-ink" : "bg-surface text-ink ring-1 ring-line hover:ring-ink"
                 }`}
             >
               {label}
@@ -367,7 +367,7 @@ export function MadLadsExplorer() {
             <div className="grid place-items-center rounded-2xl border border-dashed border-line py-24 text-center">
               <p className="t-h3">No MAD LADS matches.</p>
               <p className="mt-2 text-muted">Try another number or remove a filter.</p>
-              <button type="button" onClick={clearAll} className="mt-6 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white">
+              <button type="button" onClick={clearAll} className="mt-6 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-on-ink">
                 Reset filters
               </button>
             </div>
@@ -447,7 +447,7 @@ export function Tile({ id, label, priority, onOpen, compact }: { id: number; lab
         #{id}
       </span>
       {label && (label === "Skull" || ONE_OF_ONE_TYPES.includes(label)) ? (
-        <span className={`absolute top-2 right-2 rounded-full bg-ink/80 font-semibold tracking-wide text-white uppercase backdrop-blur ${compact ? "px-1.5 py-0.5 text-[9px]" : "px-2 py-1 text-[10px]"}`}>
+        <span className={`absolute top-2 right-2 rounded-full bg-night/80 font-semibold tracking-wide text-white uppercase backdrop-blur ${compact ? "px-1.5 py-0.5 text-[9px]" : "px-2 py-1 text-[10px]"}`}>
           {label === "Skull" ? "Skull" : "1/1"}
         </span>
       ) : null}
@@ -470,7 +470,7 @@ function PromoCard() {
   return (
     <Link
       href="/lore"
-      className="group relative isolate flex h-full min-h-[240px] flex-col justify-end overflow-hidden rounded-xl bg-ink p-5 text-white ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(17,17,17,0.6)] md:p-7"
+      className="group relative isolate flex h-full min-h-[240px] flex-col justify-end overflow-hidden rounded-xl bg-night p-5 text-white ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(17,17,17,0.6)] md:p-7"
     >
       <Image
         src={originalImage(8420)}
@@ -618,7 +618,7 @@ function Chip({ label, count, on, onClick }: { label: string; count: number; on:
       onClick={onClick}
       aria-pressed={on}
       disabled={!count && !on}
-      className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium transition-all disabled:opacity-35 ${on ? "bg-ink text-white" : "bg-surface ring-1 ring-line hover:ring-ink"
+      className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium transition-all disabled:opacity-35 ${on ? "bg-ink text-on-ink" : "bg-surface ring-1 ring-line hover:ring-ink"
         }`}
     >
       {label}
@@ -634,7 +634,7 @@ function Swatch({ label, color, count, on, onClick }: { label: string; color: st
       onClick={onClick}
       aria-pressed={on}
       disabled={!count && !on}
-      className={`flex items-center gap-2 rounded-xl p-1.5 pr-2.5 text-left text-[13px] transition-all disabled:opacity-35 ${on ? "bg-ink text-white" : "bg-surface ring-1 ring-line hover:ring-ink"
+      className={`flex items-center gap-2 rounded-xl p-1.5 pr-2.5 text-left text-[13px] transition-all disabled:opacity-35 ${on ? "bg-ink text-on-ink" : "bg-surface ring-1 ring-line hover:ring-ink"
         }`}
     >
       <span className="size-6 shrink-0 rounded-lg ring-1 ring-black/10" style={{ background: color }} aria-hidden />
@@ -683,7 +683,7 @@ function LongList({
                 disabled={!c && !on}
                 className="group/row flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left text-[13px] hover:bg-sunken disabled:opacity-35"
               >
-                <span className={`grid size-4 shrink-0 place-items-center rounded-[5px] border-[1.5px] transition-colors ${on ? "border-ink bg-ink text-white" : "border-line group-hover/row:border-ink"}`}>
+                <span className={`grid size-4 shrink-0 place-items-center rounded-[5px] border-[1.5px] transition-colors ${on ? "border-ink bg-ink text-on-ink" : "border-line group-hover/row:border-ink"}`}>
                   {on && <Check className="size-3" />}
                 </span>
                 <span className="flex-1 truncate">{v}</span>
@@ -934,7 +934,7 @@ function NavButton({ label, onClick, dir }: { label: string; onClick?: () => voi
       onClick={onClick}
       disabled={!onClick}
       aria-label={label}
-      className="grid size-11 place-items-center rounded-full bg-white/90 text-ink shadow-lg backdrop-blur transition-all hover:scale-105 disabled:opacity-0"
+      className="grid size-11 place-items-center rounded-full bg-white/90 text-night shadow-lg backdrop-blur transition-all hover:scale-105 disabled:opacity-0"
     >
       <Chevron className={`size-5 ${dir === "left" ? "rotate-90" : "-rotate-90"}`} />
     </button>

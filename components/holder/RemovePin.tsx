@@ -28,7 +28,7 @@ export function RemovePin() {
         type="button"
         onClick={remove}
         disabled={busy}
-        className="rounded-[4px] bg-accent px-6 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink disabled:opacity-50"
+        className="rounded-[4px] bg-accent px-6 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink disabled:opacity-50"
       >
         {busy ? "Removing…" : "Remove my pin"}
       </button>

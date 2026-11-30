@@ -11,11 +11,50 @@
   --color-red: #f62038; /* brand red: logo, big display words, accents */
   --color-accent: #c41129; /* accessible red for small text and buttons (WCAG AA on white & paper) */
   --color-line: #e2dacc;
+  --color-night: #111111; /* surfaces that stay dark in both themes: photo cards, overlays, the IRL section */
+  --color-on-ink: #ffffff; /* text on an ink background (selected chips, inverted buttons) */
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
 
   --spacing-page: 5rem; /* 80px side padding on desktop */
   --spacing-section: 7.5rem; /* 120px section rhythm */
+}
+
+/* Dark mode, picked with the switch in the header (components/ThemeToggle.tsx) and put on
+   <html data-theme> before paint. True black like an OLED screen (X's "Lights out"): white type,
+   hairlines and raised surfaces in X's greys. The reds don't change. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #000000;
+  --color-surface: #16181c;
+  --color-sunken: #202327;
+  --color-ink: #ffffff;
+  --color-muted: #8b9095;
+  --color-line: #2f3336;
+  --color-night: #16181c;
+  --color-on-ink: #000000;
+  --word-dim: #4a4e52; /* scroll-words not lit yet */
+  --scroll-thumb: #3e4144;
+}
+/* Full-width sections that alternate cream / white / beige in light mode are all true black in dark
+   mode, split by a hairline; only cards, chips and panels get the greys. */
+:root[data-theme="dark"] :is(section, footer):is(.bg-surface, .bg-sunken, .bg-night) {
+  background-color: #000;
+  border-top: 1px solid var(--color-line);
+}
+/* The paper world (passport, dressing room, meme vault, badge, wallpapers, playlist) is a printed
+   object: it keeps its light paper and dark ink in both themes. */
+:root[data-theme="dark"] :is(.pp, .dr-room, .mv-room, .mv-paper) {
+  color-scheme: light;
+  --color-paper: #f6f1e8;
+  --color-surface: #ffffff;
+  --color-sunken: #ede6da;
+  --color-ink: #111111;
+  --color-muted: #5c574f;
+  --color-line: #e2dacc;
+  --color-night: #111111;
+  --color-on-ink: #ffffff;
+  --scroll-thumb: #d6ccbb;
 }
 
 /* Text styles — mirror the Figma text styles. */
@@ -82,7 +121,7 @@
 @layer base {
   html {
     scrollbar-width: thin;
-    scrollbar-color: #d6ccbb transparent;
+    scrollbar-color: var(--scroll-thumb, #d6ccbb) transparent;
   }
   ::-webkit-scrollbar {
     width: 10px;
@@ -92,13 +131,20 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #d6ccbb;
+    background: var(--scroll-thumb, #d6ccbb);
     border: 3px solid transparent;
     border-radius: 999px;
     background-clip: content-box;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #b3a690;
+    background-clip: content-box;
+  }
+  :root[data-theme="dark"] {
+    scrollbar-color: #3e4144 transparent;
+  }
+  :root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #3e4144;
     background-clip: content-box;
   }
 }
@@ -108,7 +154,7 @@
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
   &:hover {
-    scrollbar-color: #d6ccbb transparent;
+    scrollbar-color: var(--scroll-thumb, #d6ccbb) transparent;
   }
 }
 @utility no-scrollbar {
@@ -198,7 +244,7 @@
 /* Dim state stays readable: #8f877c on white ≈ 3.5:1, enough for large text (WCAG AA). */
 @keyframes word-on {
   from {
-    color: #8f877c;
+    color: var(--word-dim, #8f877c);
   }
   to {
     color: var(--color-ink);
@@ -633,3 +679,21 @@ html[data-intro]:not([data-intro-out]) .animate-rise {
 .legal-prose li::marker { color: var(--color-accent); }
 .legal-prose a { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line); }
 .legal-prose a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+
+/* Light/dark switch in the header (components/ThemeToggle.tsx): a sun (shown in dark mode) that
+   folds into a moon (shown in light mode). */
+.theme-toggle svg { overflow: visible; }
+/* Until it knows the theme (before hydration), show no icon rather than the wrong one. */
+.theme-toggle:not([data-mode]) svg { opacity: 0; }
+.theme-toggle .disc,
+.theme-toggle .bite,
+.theme-toggle .rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+}
+.theme-toggle[data-mode="light"] .disc { transform: scale(1.6); }
+.theme-toggle[data-mode="light"] .bite { transform: translate(-7px, 6px); }
+.theme-toggle[data-mode="light"] .rays { transform: rotate(-45deg) scale(0.4); opacity: 0; }
+/* The switch reveals the new theme in a circle (ThemeToggle.tsx animates it): no crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

@@ -146,7 +146,7 @@ export function PassportWindow({ data, onClose }: { data: PassportData; onClose:
   };
 
   const pill = "rounded-full px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-default disabled:opacity-50 md:px-5";
-  const primary = `${pill} bg-white text-ink hover:bg-red hover:text-white`;
+  const primary = `${pill} bg-white text-night hover:bg-red hover:text-white`;
   const secondary = `${pill} bg-white/10 ring-1 ring-white/25 hover:bg-white/20`;
 
   return (
@@ -162,7 +162,7 @@ export function PassportWindow({ data, onClose }: { data: PassportData; onClose:
                 role="tab"
                 aria-selected={view === v}
                 onClick={() => setView(v)}
-                className={`rounded-full px-4 py-1.5 capitalize transition-colors ${view === v ? "bg-white text-ink" : "text-white/70 hover:text-white"}`}
+                className={`rounded-full px-4 py-1.5 capitalize transition-colors ${view === v ? "bg-white text-night" : "text-white/70 hover:text-white"}`}
               >
                 {v}
               </button>
@@ -195,7 +195,7 @@ export function PassportWindow({ data, onClose }: { data: PassportData; onClose:
                 Share
               </button>
             )}
-            <button type="button" onClick={postOnX} className={canShare ? `${secondary} md:bg-white md:text-ink md:ring-0 md:hover:bg-red md:hover:text-white` : primary}>
+            <button type="button" onClick={postOnX} className={canShare ? `${secondary} md:bg-white md:text-night md:ring-0 md:hover:bg-red md:hover:text-white` : primary}>
               Post on X
             </button>
             <Menu

@@ -232,7 +232,7 @@ export function DressingRoom({ lads, photo, onClose }: { lads: number[]; photo: 
                   placeholder="Any LAD, e.g. 5894"
                   className="min-w-0 flex-1 rounded-[4px] bg-surface px-4 py-3 text-base ring-1 ring-line outline-none md:text-sm placeholder:text-muted focus:ring-2 focus:ring-ink"
                 />
-                <button type="submit" className="rounded-[4px] border-[1.5px] border-ink px-4 text-sm font-semibold transition-colors hover:bg-ink hover:text-white">
+                <button type="submit" className="rounded-[4px] border-[1.5px] border-ink px-4 text-sm font-semibold transition-colors hover:bg-ink hover:text-on-ink">
                   Try it
                 </button>
               </form>
@@ -293,10 +293,10 @@ export function DressingRoom({ lads, photo, onClose }: { lads: number[]; photo: 
           </div>
 
           <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4">
-            <button type="button" onClick={download} disabled={busy} className="rounded-[4px] bg-accent px-5 py-3.5 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink disabled:opacity-50">
+            <button type="button" onClick={download} disabled={busy} className="rounded-[4px] bg-accent px-5 py-3.5 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink disabled:opacity-50">
               {busy ? "Making it…" : "Download"}
             </button>
-            <button type="button" onClick={copy} disabled={busy} className="rounded-[4px] border-[1.5px] border-ink px-5 py-3 text-[15px] leading-none font-semibold transition-colors hover:bg-ink hover:text-white disabled:opacity-50">
+            <button type="button" onClick={copy} disabled={busy} className="rounded-[4px] border-[1.5px] border-ink px-5 py-3 text-[15px] leading-none font-semibold transition-colors hover:bg-ink hover:text-on-ink disabled:opacity-50">
               Copy
             </button>
             <button type="button" onClick={surprise} className="rounded-[4px] px-3 py-3 text-[15px] leading-none font-semibold text-accent underline-offset-4 hover:underline">

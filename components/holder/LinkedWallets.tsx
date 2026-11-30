@@ -60,7 +60,7 @@ export function LinkedWallets({ wallet, vaults, hots = [], defaultOpen = false }
           </ol>
           <LedgerOption ledger={ledger} onChange={chooseLedger} disabled={busy} linking />
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={run} disabled={busy} className={`${button} bg-accent text-white hover:bg-ink`}>
+            <button type="button" onClick={run} disabled={busy} className={`${button} bg-accent text-white hover:bg-ink hover:text-on-ink`}>
               {ledger ? "Sign with the Ledger" : "Sign with that wallet"}
             </button>
             <button type="button" onClick={() => setOpen(false)} disabled={busy} className={`${button} border-[1.5px] border-line text-muted hover:border-ink hover:text-ink`}>

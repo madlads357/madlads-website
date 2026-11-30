@@ -119,7 +119,7 @@ export function PinDialog({ mine, lad, onClose, onChanged }: { mine: MyPin | nul
 
   return (
     <div ref={root} className="fixed inset-0 z-[80] grid place-items-end md:place-items-center" role="dialog" aria-modal="true" aria-labelledby={`${listId}-title`} data-lenis-prevent>
-      <button type="button" aria-label="Close" tabIndex={-1} onClick={onClose} className="absolute inset-0 cursor-default bg-ink/55" />
+      <button type="button" aria-label="Close" tabIndex={-1} onClick={onClose} className="absolute inset-0 cursor-default bg-night/55" />
       <div className="relative max-h-[92svh] w-full overflow-y-auto rounded-t-3xl bg-surface p-6 shadow-2xl md:max-w-[640px] md:rounded-[8px] md:p-10">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 grid size-10 place-items-center rounded-full text-2xl leading-none text-muted transition hover:text-ink md:top-6 md:right-6">
           <span aria-hidden>×</span>
@@ -224,7 +224,7 @@ export function PinDialog({ mine, lad, onClose, onChanged }: { mine: MyPin | nul
             type="button"
             onClick={save}
             disabled={!picked || busy}
-            className="rounded-[4px] bg-accent px-6 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent"
+            className="rounded-[4px] bg-accent px-6 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent"
           >
             {busy ? "Saving…" : "Save pin"}
           </button>

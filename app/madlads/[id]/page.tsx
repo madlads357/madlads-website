@@ -62,7 +62,7 @@ export default async function LadPage({ params }: Props) {
         <div className="grid gap-10 px-4 py-10 md:px-page md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sunken ring-1 ring-black/5 lg:sticky lg:top-[112px] lg:self-start">
             <Image src={originalImage(l.id)} alt={`MAD LADS #${l.id}`} fill priority quality={75} sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            {badge && <span className="absolute top-4 right-4 rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold tracking-wide text-white uppercase backdrop-blur">{badge}</span>}
+            {badge && <span className="absolute top-4 right-4 rounded-full bg-night/80 px-3 py-1.5 text-xs font-semibold tracking-wide text-white uppercase backdrop-blur">{badge}</span>}
           </div>
 
           <div className="flex flex-col gap-8">

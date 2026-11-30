@@ -28,11 +28,11 @@ export function WalletLogin() {
         <p className="text-muted">{phone ? "Open this page in the Backpack app to log in." : "The holder area logs in with Backpack. Install it, then come back to this page."}</p>
         <div className="flex flex-wrap gap-3">
           {phone && (
-            <a href={openInBackpackApp()} className={`${button} bg-accent text-white hover:bg-ink`}>
+            <a href={openInBackpackApp()} className={`${button} bg-accent text-white hover:bg-ink hover:text-on-ink`}>
               Open in Backpack
             </a>
           )}
-          <a href={BACKPACK_DOWNLOAD} target="_blank" rel="noopener noreferrer" className={`${button} ${phone ? "border-[1.5px] border-ink hover:bg-ink hover:text-white" : "bg-accent text-white hover:bg-ink"}`}>
+          <a href={BACKPACK_DOWNLOAD} target="_blank" rel="noopener noreferrer" className={`${button} ${phone ? "border-[1.5px] border-ink hover:bg-ink hover:text-on-ink" : "bg-accent text-white hover:bg-ink hover:text-on-ink"}`}>
             Get Backpack ↗
           </a>
         </div>
@@ -42,7 +42,7 @@ export function WalletLogin() {
   return (
     <div className="flex w-full flex-col items-start gap-5">
       <LedgerOption ledger={ledger} onChange={chooseLedger} disabled={busy} />
-      <button type="button" onClick={run} disabled={busy} className={`${button} bg-accent text-white hover:bg-ink`}>
+      <button type="button" onClick={run} disabled={busy} className={`${button} bg-accent text-white hover:bg-ink hover:text-on-ink`}>
         {ledger ? "Login with Ledger" : "Login with Backpack"}
       </button>
       <Status step={step} ledger={ledger} error={error} />

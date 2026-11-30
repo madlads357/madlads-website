@@ -78,7 +78,7 @@ export function HolderLads({ ids, photo, onPhoto }: { ids: number[]; photo: numb
           onOpen={(el) => openFrom(id, el)}
         />
         {id === photo && (
-          <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-ink/80 px-2 py-1 text-[10px] font-semibold tracking-wide text-white uppercase backdrop-blur">Passport</span>
+          <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-night/80 px-2 py-1 text-[10px] font-semibold tracking-wide text-white uppercase backdrop-blur">Passport</span>
         )}
       </li>
     );
@@ -135,7 +135,7 @@ export function HolderLads({ ids, photo, onPhoto }: { ids: number[]; photo: numb
               <button
                 type="button"
                 onClick={() => onPhoto(open)}
-                className="rounded-[4px] bg-accent px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-ink"
+                className="rounded-[4px] bg-accent px-5 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink"
               >
                 Use as passport photo
               </button>
@@ -154,10 +154,10 @@ function MoreCard({ bg, label, hint, onClick }: { bg: number; label: string; hin
     <button
       type="button"
       onClick={onClick}
-      className="group relative flex aspect-[4/5] w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-xl bg-ink text-white shadow-[-10px_0_18px_-10px_rgba(17,17,17,0.45)] transition-transform duration-300 ease-out hover:-translate-y-1"
+      className="group relative flex aspect-[4/5] w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-xl bg-night text-white shadow-[-10px_0_18px_-10px_rgba(17,17,17,0.45)] transition-transform duration-300 ease-out hover:-translate-y-1"
     >
       <Image src={thumbImage(bg)} alt="" fill sizes="140px" quality={70} className="scale-125 object-cover blur-[6px]" />
-      <span className="absolute inset-0 bg-ink/55 transition-colors duration-300 group-hover:bg-accent/85" aria-hidden />
+      <span className="absolute inset-0 bg-night/55 transition-colors duration-300 group-hover:bg-accent/85" aria-hidden />
       <span className="relative text-[clamp(1.5rem,2.6vw,2rem)] leading-none font-bold tracking-[-0.04em] tabular-nums">{label}</span>
       <span className="relative text-xs font-semibold text-white/80 group-hover:text-white">{hint}</span>
     </button>

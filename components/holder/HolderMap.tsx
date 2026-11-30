@@ -407,7 +407,7 @@ export function HolderMap({ token, style, data, mine, lad, canSave }: HolderMapP
                     type="button"
                     aria-pressed={globe === g}
                     onClick={() => setGlobe(g)}
-                    className={`rounded-full px-4 py-2 text-sm leading-none font-semibold transition-colors ${globe === g ? "bg-ink text-white" : "text-muted hover:text-ink"}`}
+                    className={`rounded-full px-4 py-2 text-sm leading-none font-semibold transition-colors ${globe === g ? "bg-ink text-on-ink" : "text-muted hover:text-ink"}`}
                   >
                     {g ? "3D" : "2D"}
                   </button>
@@ -579,7 +579,7 @@ export function HolderMap({ token, style, data, mine, lad, canSave }: HolderMapP
                 >
                   Find on map
                 </button>
-                <button type="button" onClick={() => setDialog(true)} className="rounded-[4px] bg-ink px-3 py-2.5 text-sm leading-none font-semibold text-white transition-colors hover:bg-accent">
+                <button type="button" onClick={() => setDialog(true)} className="rounded-[4px] bg-ink px-3 py-2.5 text-sm leading-none font-semibold text-on-ink transition-colors hover:bg-accent hover:text-white">
                   Edit pin
                 </button>
               </div>
@@ -588,7 +588,7 @@ export function HolderMap({ token, style, data, mine, lad, canSave }: HolderMapP
             <button
               type="button"
               onClick={() => setDialog(true)}
-              className="rounded-[4px] bg-accent px-6 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink"
+              className="rounded-[4px] bg-accent px-6 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink"
             >
               Put me on the map
             </button>

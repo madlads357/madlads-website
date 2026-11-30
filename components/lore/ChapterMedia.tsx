@@ -65,7 +65,7 @@ function TweetCard({ tweet }: { tweet: LoreTweet }) {
         {tweet.avatar ? (
           <Image src={tweet.avatar} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full bg-sunken object-cover ring-1 ring-black/5" />
         ) : (
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-white" aria-hidden>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-bold text-on-ink" aria-hidden>
             {tweet.name.charAt(0)}
           </span>
         )}

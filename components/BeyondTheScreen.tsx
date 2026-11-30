@@ -6,7 +6,7 @@ import { ReelGallery } from "./beyond/ReelGallery";
 // Content: data/irl.ts · photos: public/irl.
 export function BeyondTheScreen() {
   return (
-    <section aria-labelledby="irl-title" className="bg-ink text-white">
+    <section aria-labelledby="irl-title" className="bg-night text-white">
       <ReelGallery />
       <BeyondVideos />
     </section>

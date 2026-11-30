@@ -29,7 +29,7 @@ export function VideoGrid({ videos }: { videos: IrlVideo[] }) {
         {videos.map((v, i) => (
           <li key={v.id} className="reveal" style={{ "--i": i % 4 } as CSSProperties}>
             <button type="button" onClick={() => setPlaying(v)} className="group flex w-full flex-col gap-3 text-left" aria-label={`Play video: ${v.title}, ${v.where}`}>
-              <span className="relative block aspect-video overflow-hidden rounded-xl bg-ink ring-1 ring-white/10">
+              <span className="relative block aspect-video overflow-hidden rounded-xl bg-night ring-1 ring-white/10">
                 <Image
                   src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`}
                   alt=""
@@ -38,7 +38,7 @@ export function VideoGrid({ videos }: { videos: IrlVideo[] }) {
                   className="object-cover opacity-85 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <span className="absolute inset-0 m-auto grid size-14 place-items-center rounded-full bg-white/90 text-ink shadow-lg backdrop-blur transition-transform duration-300 group-hover:scale-110">
+                <span className="absolute inset-0 m-auto grid size-14 place-items-center rounded-full bg-white/90 text-night shadow-lg backdrop-blur transition-transform duration-300 group-hover:scale-110">
                   <svg viewBox="0 0 24 24" className="ml-0.5 size-6" fill="currentColor" aria-hidden>
                     <path d="M8 5.5v13l11-6.5z" />
                   </svg>

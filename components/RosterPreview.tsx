@@ -36,7 +36,7 @@ export function RosterPreview() {
               type="button"
               aria-pressed={active === f.label}
               onClick={() => setActive(f.label)}
-              className={`rounded-full border px-4 py-2.5 text-sm font-medium transition-colors ${active === f.label ? "border-ink bg-ink text-white" : "border-line bg-surface hover:border-ink"
+              className={`rounded-full border px-4 py-2.5 text-sm font-medium transition-colors ${active === f.label ? "border-ink bg-ink text-on-ink" : "border-line bg-surface hover:border-ink"
                 }`}
             >
               {f.label}
@@ -75,7 +75,7 @@ export function RosterPreview() {
                 sizes="(min-width: 1024px) 16vw, (min-width: 640px) 25vw, 33vw"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-rotate-1"
               />
-              <figcaption className="absolute bottom-2 left-2 rounded-[3px] bg-white px-2 py-1 text-xs font-semibold">
+              <figcaption className="absolute bottom-2 left-2 rounded-[3px] bg-white px-2 py-1 text-xs font-semibold text-night">
                 #{l.id}
               </figcaption>
             </figure>

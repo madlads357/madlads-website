@@ -356,7 +356,7 @@ export function Wallpapers({ lads, photo, onClose }: { lads: number[]; photo: nu
                 placeholder="Any LAD, e.g. 5894"
                 className="min-w-0 flex-1 rounded-[4px] bg-surface px-4 py-3 text-base ring-1 ring-line outline-none placeholder:text-muted focus:ring-2 focus:ring-ink md:text-sm"
               />
-              <button type="submit" className="rounded-[4px] border-[1.5px] border-ink px-4 text-sm font-semibold transition-colors hover:bg-ink hover:text-white">
+              <button type="submit" className="rounded-[4px] border-[1.5px] border-ink px-4 text-sm font-semibold transition-colors hover:bg-ink hover:text-on-ink">
                 Add
               </button>
             </form>
@@ -391,7 +391,7 @@ export function Wallpapers({ lads, photo, onClose }: { lads: number[]; photo: nu
             type="button"
             onClick={download}
             disabled={busy}
-            className="w-full rounded-[4px] bg-accent px-5 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink disabled:opacity-50 md:w-auto md:py-3.5"
+            className="w-full rounded-[4px] bg-accent px-5 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink disabled:opacity-50 md:w-auto md:py-3.5"
           >
             {busy ? "Making it…" : `Download ${FORMATS[format].name}`}
           </button>

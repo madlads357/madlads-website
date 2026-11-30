@@ -245,7 +245,7 @@ function Item({ item, onOpen }: { item: BagItem; onOpen: (w: BagWindow) => void 
           style={{ maxWidth: `${88 * (item.scale ?? 1)}%`, maxHeight: `${88 * (item.scale ?? 1)}%` }}
         />
         {locked && (
-          <span className="absolute inset-0 m-auto grid size-11 place-items-center rounded-full bg-white shadow-md">
+          <span className="absolute inset-0 m-auto grid size-11 place-items-center rounded-full bg-white shadow-md text-night">
             <LockIcon className="size-5" />
           </span>
         )}

@@ -80,7 +80,7 @@ export function MemeVault({ onClose }: { onClose: () => void }) {
           </h2>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={random} className="rounded-[4px] bg-accent px-4 py-3 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink md:px-5">
+          <button type="button" onClick={random} className="rounded-[4px] bg-accent px-4 py-3 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink md:px-5">
             Random
           </button>
           <button type="button" onClick={onClose} data-autofocus aria-label="Close" className="grid size-11 place-items-center rounded-full bg-surface ring-1 ring-line transition hover:ring-ink">
@@ -117,7 +117,7 @@ export function MemeVault({ onClose }: { onClose: () => void }) {
 
       {open !== null && <Viewer meme={memes[open]} index={open} onClose={close} onStep={step} say={say} />}
       {note && (
-        <p className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white shadow-xl" role="status">
+        <p className="pointer-events-none absolute bottom-6 left-1/2 z-10 -translate-x-1/2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-on-ink shadow-xl" role="status">
           {note}
         </p>
       )}
@@ -210,10 +210,10 @@ function Viewer({ meme, index, onClose, onStep, say }: { meme: Meme; index: numb
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-2 px-4 pt-4 pb-[max(20px,env(safe-area-inset-bottom))]">
-        <button type="button" onClick={download} className="rounded-[4px] bg-accent px-5 py-3.5 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink">
+        <button type="button" onClick={download} className="rounded-[4px] bg-accent px-5 py-3.5 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink">
           Download
         </button>
-        <button type="button" onClick={copy} className="rounded-[4px] border-[1.5px] border-ink px-5 py-3 text-[15px] leading-none font-semibold transition-colors hover:bg-ink hover:text-white">
+        <button type="button" onClick={copy} className="rounded-[4px] border-[1.5px] border-ink px-5 py-3 text-[15px] leading-none font-semibold transition-colors hover:bg-ink hover:text-on-ink">
           Copy
         </button>
         <span className="px-2 text-xs text-muted md:hidden">Swipe to browse</span>

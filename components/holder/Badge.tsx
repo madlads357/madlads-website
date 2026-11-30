@@ -303,7 +303,7 @@ export function Badge({ lads, photo, name, since, onClose }: { lads: number[]; p
                 placeholder="Any LAD, e.g. 5894"
                 className={`flex-1 ${field}`}
               />
-              <button type="submit" className="rounded-[4px] border-[1.5px] border-ink px-4 text-sm font-semibold transition-colors hover:bg-ink hover:text-white">
+              <button type="submit" className="rounded-[4px] border-[1.5px] border-ink px-4 text-sm font-semibold transition-colors hover:bg-ink hover:text-on-ink">
                 Use
               </button>
             </form>
@@ -332,7 +332,7 @@ export function Badge({ lads, photo, name, since, onClose }: { lads: number[]; p
               type="button"
               onClick={download}
               disabled={busy}
-              className="w-full rounded-[4px] bg-accent px-5 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink disabled:opacity-50 md:w-auto md:py-3.5"
+              className="w-full rounded-[4px] bg-accent px-5 py-4 text-[15px] leading-none font-semibold text-white transition-colors hover:bg-ink hover:text-on-ink disabled:opacity-50 md:w-auto md:py-3.5"
             >
               {busy ? "Making it…" : "Download badge"}
             </button>

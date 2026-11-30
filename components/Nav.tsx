@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LogoHorizontal } from "./Logo";
 import { CloseIcon, MenuIcon } from "./Icons";
+import { ThemeToggle } from "./ThemeToggle";
 import { links, nav } from "@/data/site";
 import { PHOTO_EVENT, PHOTO_KEY, readHint, type HeaderHint } from "@/lib/auth/hint";
 import { useDismiss } from "@/lib/useDismiss";
@@ -71,12 +72,13 @@ export function Nav({ overHero = false }: { overHero?: boolean }) {
         <PillNav items={items} light={light} pathname={pathname} />
 
         <div className="flex items-center gap-2">
+          <ThemeToggle light={light} />
           {user ? (
             <Account user={user} light={light} />
           ) : (
             <a
               href={links.login}
-              className={`rounded-[4px] px-4 py-3 text-[14px] leading-none font-semibold transition-colors md:px-6 md:py-4 md:text-[15px] ${light ? "bg-white text-ink hover:bg-ink hover:text-white" : "bg-accent text-white hover:bg-ink"
+              className={`rounded-[4px] px-4 py-3 text-[14px] leading-none font-semibold transition-colors md:px-6 md:py-4 md:text-[15px] ${light ? "bg-white text-night hover:bg-night hover:text-white" : "bg-accent text-white hover:bg-ink hover:text-on-ink"
                 }`}
             >
               Holder login
