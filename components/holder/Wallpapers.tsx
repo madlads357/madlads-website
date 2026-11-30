@@ -17,11 +17,14 @@ export const MAX_ID = 9971;
 const BANNER_MAX = 3; // LADS side by side on the X banner
 
 type Format = "phone" | "watch" | "desktop" | "banner";
-const FORMATS: Record<Format, { label: string; name: string; w: number; h: number; file: string }> = {
-  phone: { label: "Phone", name: "phone wallpaper", w: 1179, h: 2556, file: "phone" },
-  watch: { label: "Watch", name: "watch face", w: 416, h: 496, file: "watch" }, // Apple Watch 46 mm, Photos face (smaller watches crop it a little)
-  desktop: { label: "Desktop", name: "desktop wallpaper", w: 3840, h: 2160, file: "desktop" },
-  banner: { label: "X banner", name: "X banner", w: 1500, h: 500, file: "x-banner" },
+// `src`: the width of the LAD we fetch (an image-server size), just above what is drawn: the phone draws the
+// art 1179 px wide, the banner only 400 px. Fetching 2048 px for everything made the first load slow (the
+// server converts a multi-MB PNG on the first request) and heavy on a phone's memory.
+const FORMATS: Record<Format, { label: string; name: string; w: number; h: number; file: string; src: number }> = {
+  phone: { label: "Phone", name: "phone wallpaper", w: 1179, h: 2556, file: "phone", src: 1200 },
+  watch: { label: "Watch", name: "watch face", w: 416, h: 496, file: "watch", src: 750 }, // Apple Watch 46 mm, Photos face (smaller watches crop it a little)
+  desktop: { label: "Desktop", name: "desktop wallpaper", w: 3840, h: 2160, file: "desktop", src: 1920 },
+  banner: { label: "X banner", name: "X banner", w: 1500, h: 500, file: "x-banner", src: 640 },
 };
 
 export type Rgb = [number, number, number];
@@ -37,12 +40,16 @@ const cache = new Map<string, Promise<HTMLImageElement>>();
 export const loadLad = (id: number, width = 2048) => {
   const key = `${id}:${width}`;
   if (!cache.has(key)) {
-    const p = new Promise<HTMLImageElement>((resolve, reject) => {
-      const img = new window.Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error(`LAD #${id}`));
-      img.src = `/_next/image?url=${encodeURIComponent(originalImage(id))}&w=${width}&q=75`;
-    });
+    // One quiet retry: the first request for a LAD can time out while the image server converts it, and the
+    // second one then finds it ready.
+    const attempt = (left: number) =>
+      new Promise<HTMLImageElement>((resolve, reject) => {
+        const img = new window.Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => (left > 0 ? window.setTimeout(() => attempt(left - 1).then(resolve, reject), 800) : reject(new Error(`LAD #${id}`)));
+        img.src = `/_next/image?url=${encodeURIComponent(originalImage(id))}&w=${width}&q=75`;
+      });
+    const p = attempt(1);
     p.catch(() => cache.delete(key));
     cache.set(key, p);
   }
@@ -110,7 +117,7 @@ export function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, h:
 
 async function render(canvas: HTMLCanvasElement, format: Format, ids: number[], choice: LogoColor | "auto") {
   const { w: W, h: H } = FORMATS[format];
-  const imgs = await Promise.all(ids.map(loadLad));
+  const imgs = await Promise.all(ids.map((id) => loadLad(id, FORMATS[format].src)));
   const bgs = imgs.map(backgroundOf);
   canvas.width = W;
   canvas.height = H;
@@ -166,6 +173,8 @@ export function Wallpapers({ lads, photo, onClose }: { lads: number[]; photo: nu
   const [logo, setLogo] = useState<LogoColor | "auto">("auto"); // auto: black or white, whichever reads on the LAD
   const [busy, setBusy] = useState(true);
   const [note, setNote] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false); // the picture didn't load: show a retry instead of a blank preview
+  const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
   useDialogFocus(root);
 
@@ -189,6 +198,7 @@ export function Wallpapers({ lads, photo, onClose }: { lads: number[]; photo: nu
     if (!c) return;
     let live = true;
     setBusy(true);
+    setFailed(false);
     const off = document.createElement("canvas");
     render(off, format, ids, logo)
       .then(() => {
@@ -198,13 +208,13 @@ export function Wallpapers({ lads, photo, onClose }: { lads: number[]; photo: nu
         c.getContext("2d")!.drawImage(off, 0, 0);
         drawn.current = key;
       })
-      .catch(() => live && say("Couldn’t load that LAD. Try again."))
+      .catch(() => live && setFailed(true))
       .finally(() => live && setBusy(false));
     return () => {
       live = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` sums up format, ids and logo
-  }, [key]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` sums up format, ids and logo; `attempt` is the retry button
+  }, [key, attempt]);
 
   const say = (text: string) => {
     setNote(text);
@@ -297,6 +307,11 @@ export function Wallpapers({ lads, photo, onClose }: { lads: number[]; photo: nu
             {format === "banner" && (
               // Where X puts the profile picture over the banner (preview only)
               <span className="pointer-events-none absolute bottom-0 left-[3%] aspect-square w-[16%] translate-y-1/2 rounded-full border-2 border-dashed border-white/80" aria-hidden />
+            )}
+            {failed && !busy && (
+              <button type="button" onClick={() => setAttempt((n) => n + 1)} className="absolute inset-0 m-auto h-fit w-fit rounded-[4px] bg-surface px-4 py-2.5 text-sm font-semibold ring-1 ring-ink">
+                Couldn’t load it. Try again
+              </button>
             )}
             {busy && <span className="absolute inset-0 m-auto size-10 animate-spin rounded-full border-2 border-ink/15 border-t-ink" aria-hidden />}
           </div>
