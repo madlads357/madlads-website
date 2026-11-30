@@ -443,7 +443,7 @@ export function Tile({ id, label, priority, onOpen, compact }: { id: number; lab
     <>
       <Thumb id={id} priority={priority} sizes={compact ? "(min-width: 1536px) 12vw, (min-width: 1024px) 16vw, 30vw" : undefined} />
       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      <span className={`absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full bg-white/90 font-semibold text-ink shadow-sm backdrop-blur ${compact ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs"}`}>
+      <span className={`absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full bg-white/90 font-semibold text-night shadow-sm backdrop-blur ${compact ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs"}`}>
         #{id}
       </span>
       {label && (label === "Skull" || ONE_OF_ONE_TYPES.includes(label)) ? (
