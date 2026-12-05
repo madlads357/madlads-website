@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [70, 75],
+    // Few widths = few Vercel "transformations" (each source image x width x format counts against the free tier).
+    // Next picks the smallest width that fits, so 3 big steps plus 2 small ones cover every layout.
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [160, 320],
     // Mad Lads art is loaded on demand by number — never bundled with the site.
     remotePatterns: [
       { protocol: "https", hostname: "prod-image-cdn.tensor.trade", pathname: "/images/**" },
