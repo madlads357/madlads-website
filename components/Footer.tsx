@@ -42,7 +42,7 @@ export function Footer() {
 
       <nav aria-label="Footer" className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
         {columns.map((col) => (
-          <div key={col.title} className="flex flex-col gap-4">
+          <div key={col.title} className="flex min-w-0 flex-col gap-4">
             <p className="t-eyebrow text-muted">{col.title}</p>
             <ul className="flex flex-col gap-2.5">
               {col.items.map((item) => (
@@ -56,7 +56,7 @@ export function Footer() {
                       </span>
                     </a>
                   ) : item.href.startsWith("mailto:") ? (
-                    <a href={item.href} className="text-[15px] font-medium hover:text-accent">
+                    <a href={item.href} className="text-[15px] font-medium [overflow-wrap:anywhere] hover:text-accent">
                       {item.label}
                     </a>
                   ) : (
