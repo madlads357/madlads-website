@@ -117,6 +117,20 @@ async function signMemoTransaction(transaction: string): Promise<string> {
 
 export type Step = "connect" | "sign" | "check";
 
+// Connect, get a fresh challenge, and sign the Sign In With Solana text through solana:signMessage.
+async function signAsMessage(purpose: "login" | "link", onStep: (s: Step) => void) {
+  const wallet = await findBackpack();
+  if (!wallet) throw new WalletError("Backpack isn’t installed in this browser.", "missing");
+  onStep("connect");
+  const address = await connectedAddress(wallet);
+  const c = await post<Challenge>("/api/auth/wallet/challenge", { purpose });
+  if (!("signIn" in c)) throw new WalletError("Something went wrong. Please try again.");
+  onStep("sign");
+  const message = getUtf8Encoder().encode(signInText({ ...c.signIn, address }));
+  const signature = await walletClient.wallet.signMessage(message);
+  return { signedMessage: b64(new Uint8Array(message)), signature: b64(new Uint8Array(signature)) };
+}
+
 // The whole login (or vault link): get the challenge → sign in Backpack → send it back to be checked.
 // ledger: the holder ticked "I use a Ledger": sign the memo transaction on the device.
 export async function signInWithBackpack(purpose: "login" | "link", ledger = false, onStep: (s: Step) => void = () => {}) {
@@ -140,18 +154,28 @@ export async function signInWithBackpack(purpose: "login" | "link", ledger = fal
       const c = await post<Challenge>("/api/auth/wallet/challenge", { purpose });
       if (!("signIn" in c)) throw new WalletError("Something went wrong. Please try again.");
       onStep("sign");
-      const out = await walletClient.wallet.signIn(wallet, { ...c.signIn, ...(offchainSignIn && { useOffchainMessage: { messageVersion: 1 as const } }) });
-      proof = { signedMessage: b64(new Uint8Array(out.signedMessage)), signature: b64(new Uint8Array(out.signature)) };
+      const attempt = (offchain: boolean) =>
+        walletClient.wallet.signIn(wallet, { ...c.signIn, ...(offchain && { useOffchainMessage: { messageVersion: 1 as const } }) });
+      let out: Awaited<ReturnType<typeof attempt>> | null = null;
+      // The Backpack phone app's browser can refuse the offchain-message variant: retry the plain sign-in,
+      // then fall back to signing the text as a message.
+      for (const offchain of offchainSignIn ? [true, false] : [false]) {
+        try {
+          out = await attempt(offchain);
+          break;
+        } catch (e) {
+          if (cancelled(e)) throw e;
+          console.warn("[wallet] signIn failed (offchain: " + offchain + ")", e);
+        }
+      }
+      if (out) {
+        proof = { signedMessage: b64(new Uint8Array(out.signedMessage)), signature: b64(new Uint8Array(out.signature)) };
+      } else {
+        proof = await signAsMessage(purpose, onStep);
+      }
     } else {
       // 2. No solana:signIn: build the same Sign In With Solana text and sign it as a message.
-      onStep("connect");
-      const address = await connectedAddress(wallet);
-      const c = await post<Challenge>("/api/auth/wallet/challenge", { purpose });
-      if (!("signIn" in c)) throw new WalletError("Something went wrong. Please try again.");
-      onStep("sign");
-      const message = getUtf8Encoder().encode(signInText({ ...c.signIn, address }));
-      const signature = await walletClient.wallet.signMessage(message);
-      proof = { signedMessage: b64(new Uint8Array(message)), signature: b64(new Uint8Array(signature)) };
+      proof = await signAsMessage(purpose, onStep);
     }
 
     onStep("check");
@@ -163,7 +187,7 @@ export async function signInWithBackpack(purpose: "login" | "link", ledger = fal
     throw new WalletError(
       ledger
         ? "The Ledger didn’t sign. Check it’s plugged in, unlocked and on the Solana app, and that your Ledger account is selected in Backpack."
-        : "Backpack couldn’t sign. Using a Ledger account? Tick “I use a Ledger” and try again.",
+        : `Backpack couldn’t sign${(e as Error)?.message ? ` (${(e as Error).message.slice(0, 120)})` : ""}. Using a Ledger account? Tick “I use a Ledger” and try again.`,
     );
   } finally {
     // Nothing stays connected: the site never asks the wallet for anything else.
