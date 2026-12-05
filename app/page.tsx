@@ -464,7 +464,7 @@ const faq = [
   },
   {
     q: "I’m a journalist. Where are the brand assets?",
-    a: "The press kit, linked in the footer, has the official logos in every format. For interviews, artwork or anything else, write to press@madlads.com.",
+    a: "The press kit, linked in the footer, has the official logos in every format. For interviews, artwork or anything else, write to legalmadlads@gmail.com.",
   },
 ];
 

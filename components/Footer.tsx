@@ -27,7 +27,7 @@ const columns: { title: string; items: FooterLink[] }[] = [
     title: "Resources",
     items: [
       { label: "Press kit", href: links.pressKit, external: true },
-      { label: "press@madlads.com", href: links.pressEmail },
+      { label: "legalmadlads@gmail.com", href: links.pressEmail },
       { label: "Backpack", href: links.backpack, external: true },
     ],
   },

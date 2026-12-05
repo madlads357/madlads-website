@@ -62,7 +62,7 @@ Every setting is described in `.env.example`.
 - [ ] Anyone logged in on the `vercel.app` address has to log in again on the domain (cookies belong to one address).
 
 ## 3. Go live
-- [ ] Replace the placeholder emails in `data/site.ts`: `legalEmail` (`legal@madlads.com`, Terms and Privacy) and `pressEmail` (`press@madlads.com`, footer and FAQ).
+- [x] Contact emails (`legalEmail`, `pressEmail` in `data/site.ts`) now point to `legalmadlads@gmail.com`.
 - [ ] Check the links: Discord invite https://discord.gg/madlads, the press kit (Google Drive folder in `data/site.ts`), X account https://x.com/MadLads.
 - [ ] Set `NEXT_PUBLIC_HOLDERS_LIVE=1` and redeploy. The login buttons then point to the holder area. Do this last.
 

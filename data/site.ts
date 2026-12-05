@@ -20,8 +20,8 @@ export const links = {
   tensor: "https://www.tensor.trade/trade/madlads",
   foxySwap: "https://famousfoxes.com/foxyswap", // Famous Fox Federation — the only P2P trading tool we point people to
   pressKit: "https://drive.google.com/drive/folders/1gTZ2RnkWtsUG_QNn2NUuY3ILzSvIzgeV",
-  pressEmail: "mailto:press@madlads.com", // TODO: confirm the real press contact
-  legalEmail: "mailto:legal@madlads.com", // TODO: confirm the real legal/privacy contact
+  pressEmail: "mailto:legalmadlads@gmail.com",
+  legalEmail: "mailto:legalmadlads@gmail.com",
 };
 
 // Spotify's player for the playlist (components/holder/Playlist.tsx).
