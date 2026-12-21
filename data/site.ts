@@ -26,3 +26,6 @@ export const links = {
 
 // Spotify's player for the playlist (components/holder/Playlist.tsx).
 export const spotifyEmbed = links.playlist.replace("open.spotify.com/", "open.spotify.com/embed/");
+
+// The header radio (components/RadioButton.tsx): one song, looped. Swap the file in public/audio to change it.
+export const radio = { src: "/audio/new-noise.mp3", title: "Refused – New Noise" };

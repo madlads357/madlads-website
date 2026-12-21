@@ -697,3 +697,10 @@ html[data-intro]:not([data-intro-out]) .animate-rise {
 /* The switch reveals the new theme in a circle (ThemeToggle.tsx animates it): no crossfade. */
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* The header radio's equalizer bars (RadioButton.tsx), shown while the song plays. */
+.radio-bars span { width: 3px; height: 100%; border-radius: 1px; background: currentColor; transform-origin: bottom; animation: radio-bar 0.9s ease-in-out infinite; }
+.radio-bars span:nth-child(2) { animation-delay: -0.3s; }
+.radio-bars span:nth-child(3) { animation-delay: -0.6s; }
+@keyframes radio-bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .radio-bars span { animation: none; transform: scaleY(0.7); } }
