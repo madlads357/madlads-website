@@ -57,7 +57,9 @@ export function Footer() {
                     </a>
                   ) : item.href.startsWith("mailto:") ? (
                     <a href={item.href} className="text-[15px] font-medium [overflow-wrap:anywhere] hover:text-accent">
-                      {item.label}
+                      {/* on a narrow screen, break before the @, not in the middle of ".com" */}
+                      {item.label.split("@")[0]}
+                      <wbr />@{item.label.split("@")[1]}
                     </a>
                   ) : (
                     <Link href={item.href} className="text-[15px] font-medium hover:text-accent">

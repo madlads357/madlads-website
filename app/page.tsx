@@ -59,9 +59,10 @@ function Hero() {
           and stays alone for people who prefer reduced motion (no poster on the video: it would load twice). */}
       {/* Background: pushes back slightly and darkens as you scroll away (CSS scroll timeline) */}
       <div className="scroll-push absolute inset-0 -z-10">
-        <Image src="/video/hero-poster.jpg" alt="" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover" />
+        <Image src="/video/hero-poster.jpg" alt="" fill loading="eager" fetchPriority="high" sizes="100vw" className="object-cover object-[57%_50%] md:object-center" />
+        {/* Phones only show a narrow slice of the picture: 57% is where the faces are */}
         <video
-          className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+          className="absolute inset-0 h-full w-full object-cover object-[57%_50%] motion-reduce:hidden md:object-center"
           autoPlay
           muted
           loop
@@ -406,7 +407,7 @@ async function News() {
 /* ------------------------------------------------------- Backpack band */
 function BackpackBand() {
   return (
-    // Moving the mouse over the band leaves a trail of random Mad Lads (desktop)
+    // Moving the mouse over the band leaves a trail of Mad Lads (desktop)
     <LadTrail className="border-y border-line bg-paper">
       <section className="flex flex-col justify-center gap-8 px-4 py-16 md:min-h-[min(88svh,820px)] md:gap-12 md:px-page md:py-40">
         <h2 className="t-display-xl reveal-slide">

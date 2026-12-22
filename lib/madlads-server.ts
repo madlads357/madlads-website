@@ -20,6 +20,22 @@ export function collection(): Indexed {
   return cache;
 }
 
+// Lads that share this one's rarest trait (among traits at least `n` others have): the "same style" row on
+// a Lad's page. The next numbers after it, going round, so each page links to different ones.
+export function similarLads(id: number, n = 6) {
+  const c = collection();
+  const trait = ladTraits(id)
+    ?.filter((t) => t.count > n && t.name !== "Type" && t.name !== "Gender") // "same gender" says nothing: the 1/1s get no row
+    .sort((a, b) => a.count - b.count)[0];
+  if (!trait) return null;
+  const ti = c.traits.findIndex((t) => t.name === trait.name);
+  const vi = c.traits[ti].values.indexOf(trait.value);
+  const same = c.lads.filter((l) => l[ti + 1] === vi && l[0] !== id).map((l) => l[0]).sort((a, b) => a - b);
+  const from = same.findIndex((x) => x > id);
+  const start = from < 0 ? 0 : from;
+  return { ...trait, ids: [...same.slice(start), ...same.slice(0, start)].slice(0, n) };
+}
+
 // One Lad's traits, in collection order, with how rare each value is.
 export function ladTraits(id: number) {
   const c = collection();

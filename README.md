@@ -20,7 +20,7 @@ Browsing needs no wallet and no account. Holders log in with Backpack to open th
 | --- | --- |
 | **Home** `/` | Hero video, a Mad Lads preview, the manifesto and stats, a marquee of Lads, a Lore teaser, the art (1/1s and specials), the holders section, the latest MAD News, Backpack and the FAQ. The “Bolt strike” intro plays each time the page is opened. |
 | **Lore** `/lore` | “The story so far”: nine chapters from the mint (April 2023) to three years MAD, then **Beyond the screen**: real-life photos on a pinned horizontal reel and meetup videos. |
-| **Mad Lads** `/madlads` | The explorer: all 9,971 Lads, search by number, 16 trait filters, sort, and a page for every Lad (`/madlads/1234`). |
+| **Mad Lads** `/madlads` | The explorer: all 9,971 Lads, search by number, 16 trait filters, sort, a random Lad, and a page for every Lad (`/madlads/1234`) with others that share its rarest trait. |
 | **Holders** `/holders` | Log in with Backpack, see your Lads and “Days MAD”, link your X and Discord, and open your backpack: **Passport**, **Wallpapers**, **Dressing room**, **Playlist**, **Memes**, the **Holder map**, plus MAD News, Discord and Games. |
 | **Shared passport** `/p/<code>` | The public page behind a passport share link, with its own link-preview card. |
 | **Privacy** and **Terms** | `/privacy`, `/terms`. Written for the code as it is: they change when the code does. |
@@ -38,6 +38,7 @@ Browsing needs no wallet and no account. Holders log in with Backpack to open th
 - **Link X and Discord.** Small chips on the profile. Your Discord roles on the Mad Lads server become stamps on your passport, and your X handle goes on it too. We keep the account, never the login tokens.
 - **The passport.** A shareable card with your photo Lad, handle, “MAD since” date and stamps. The video and image are made in your browser (no upload) and shared through a public link you can switch off.
 - **Nothing downloaded in advance.** Lad images are requested by number, only when they appear on screen, and Tensor's image CDN serves a small render that `next/image` shrinks to about 9 KB.
+- **Five image sizes, one list.** `lib/image-widths.ts` holds every width the image server makes. Code that builds an image URL by hand (canvas, map, header avatar) must use `optimized()` from that file: any other width is refused and shows a broken image.
 - **An entrance, not just a page.** Almost all motion is pure CSS (scroll-driven animations), off when the visitor asks for reduced motion. See [Motion](#motion).
 - **Made to be shared.** One branded 1200×630 link-preview card per page, generated at build time, plus a sitemap, robots.txt and canonical URLs.
 - **Accessible and fast.** Lighthouse (mobile, local production build): performance Home 92–100, Lore 95, Mad Lads 87–95. Accessibility, Best practices and SEO are 100.

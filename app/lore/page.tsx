@@ -65,7 +65,7 @@ export default function LorePage() {
         {/* Chapters */}
         <div className="flex flex-col gap-24 px-4 py-20 md:gap-36 md:px-page md:py-section">
           {chapters.map((c, i) => (
-            <article id={c.slug} key={c.slug} className="scroll-mt-28">
+            <article id={c.slug} key={c.slug}>
               <div className="grid items-center gap-10 lg:grid-cols-[560px_1fr] lg:gap-20">
                 <div className={`reveal-curtain relative aspect-[560/680] overflow-hidden rounded-[4px] bg-sunken ${i % 2 ? "lg:order-2" : ""}`}>
                   <div className="reveal-zoom absolute inset-0">

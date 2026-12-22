@@ -10,6 +10,7 @@
   --color-muted: #5c574f;
   --color-red: #f62038; /* brand red: logo, big display words, accents */
   --color-accent: #c41129; /* accessible red for small text and buttons (WCAG AA on white & paper) */
+  --text-color-accent: #c41129; /* what `text-accent` uses: lighter in dark mode, so small red text stays readable */
   --color-line: #e2dacc;
   --color-night: #111111; /* surfaces that stay dark in both themes: photo cards, overlays, the IRL section */
   --color-on-ink: #ffffff; /* text on an ink background (selected chips, inverted buttons) */
@@ -22,7 +23,7 @@
 
 /* Dark mode, picked with the switch in the header (components/ThemeToggle.tsx) and put on
    <html data-theme> before paint. True black like an OLED screen (X's "Lights out"): white type,
-   hairlines and raised surfaces in X's greys. The reds don't change. */
+   hairlines and raised surfaces in X's greys. The reds don't change, except small red text. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #000000;
@@ -31,6 +32,7 @@
   --color-ink: #ffffff;
   --color-muted: #8b9095;
   --color-line: #2f3336;
+  --text-color-accent: #ff4d61; /* 4.9:1 or more on every dark surface (the light one is 2.6 to 3.5:1) */
   --color-night: #16181c;
   --color-on-ink: #000000;
   --word-dim: #4a4e52; /* scroll-words not lit yet */
@@ -51,6 +53,7 @@
   --color-sunken: #ede6da;
   --color-ink: #111111;
   --color-muted: #5c574f;
+  --text-color-accent: #c41129;
   --color-line: #e2dacc;
   --color-night: #111111;
   --color-on-ink: #ffffff;
@@ -676,9 +679,9 @@ html[data-intro]:not([data-intro-out]) .animate-rise {
 .legal-prose { display: flex; flex-direction: column; gap: 1rem; font-size: 17px; line-height: 1.65; color: var(--color-muted); }
 .legal-prose strong { color: var(--color-ink); font-weight: 600; }
 .legal-prose ul { display: flex; flex-direction: column; gap: 0.5rem; padding-left: 1.25rem; list-style: disc; }
-.legal-prose li::marker { color: var(--color-accent); }
+.legal-prose li::marker { color: var(--text-color-accent); }
 .legal-prose a { color: var(--color-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-line); }
-.legal-prose a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.legal-prose a:hover { color: var(--text-color-accent); text-decoration-color: currentColor; }
 
 /* Light/dark switch in the header (components/ThemeToggle.tsx): a sun (shown in dark mode) that
    folds into a moon (shown in light mode). */

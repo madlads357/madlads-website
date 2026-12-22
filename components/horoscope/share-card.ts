@@ -1,6 +1,7 @@
 // The picture a holder can download and post: the card, a line of the reading, the mood, on the share backdrop (1080 x 1350).
 // Drawn in the browser on a canvas, from the same pictures as the page, so it costs nothing and the reading never leaves the browser.
 import { thumbImage } from "@/lib/madlads";
+import { optimized } from "@/lib/image-widths";
 import type { Reading } from "@/lib/horoscope";
 import { BANNER } from "./geometry";
 
@@ -90,7 +91,7 @@ function arcText(ctx: CanvasRenderingContext2D, text: string, p0: readonly numbe
 
 export async function drawShareCard({ reading, number, lad, site, display, body }: { reading: Reading; number: string; lad: number; site: string; display: string; body: string }): Promise<Blob> {
   // the Lad comes through the site's own image route, so the canvas is never "tainted" by another domain
-  const portraitUrl = `/_next/image?url=${encodeURIComponent(thumbImage(lad))}&w=640&q=75`;
+  const portraitUrl = optimized(thumbImage(lad), 640);
   const [bg, frame, parchment, portrait] = await Promise.all([
     load("/horoscope/share-bg.webp"),
     load("/horoscope/card-front.webp"),

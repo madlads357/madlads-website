@@ -8,6 +8,7 @@
 // centre (0.9–2.1 s) → stamps land one by one (from 2.3 s) → hold on the open passport.
 import { HORIZONTAL, STACKED } from "@/components/Logo";
 import { thumbImage } from "@/lib/madlads";
+import { optimized } from "@/lib/image-widths";
 import { siteHost } from "@/lib/site-url";
 import { identityFields } from "./format";
 import type { PassportData } from "./Passport";
@@ -342,7 +343,7 @@ async function buildScene(root: HTMLElement, data: PassportData): Promise<Scene>
   const [paper, ink, photo, css] = await Promise.all([
     loadImage("/passport/paper.jpg"),
     loadImage("/passport/ink.webp"),
-    loadImage(`/_next/image?url=${encodeURIComponent(thumbImage(data.photo))}&w=640&q=75`),
+    loadImage(optimized(thumbImage(data.photo), 640)),
     fontFace(),
   ]);
 

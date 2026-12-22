@@ -35,7 +35,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 async function render(canvas: HTMLCanvasElement, opts: { photo: number; name: string; line: string; qr: string | null; font: string }) {
   const { photo, name, line, qr, font } = opts;
-  const img = await loadLad(photo, 1080); // shown in a 330 px square: no need for the full-size picture
+  const img = await loadLad(photo, 1200); // shown in a 330 px square: no need for the full-size picture
   const bg = backgroundOf(img);
   canvas.width = W;
   canvas.height = H;

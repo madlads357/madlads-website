@@ -19,7 +19,7 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       autoRaf: true,
       lerp: 0.1,
-      anchors: { offset: -96 }, // keep in-page links clear of the fixed nav
+      anchors: true, // in-page links stay clear of the fixed nav: Lenis reads scroll-padding-top (globals.css)
       // let nested scrollable panels (dialogs, drawers) scroll natively
       prevent: (node) => node.closest?.("[data-lenis-prevent]") !== null,
     });

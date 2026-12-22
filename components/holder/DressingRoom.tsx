@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { CloseIcon } from "@/components/Icons";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import { loadCollection, originalImage, thumbImage, type Collection } from "@/lib/madlads";
+import { optimized } from "@/lib/image-widths";
 import { accessories, iconSrc, layoutSrc, type Accessory } from "@/data/dressing-room";
 import "./dressing-room.css";
 
@@ -96,7 +97,7 @@ export function DressingRoom({ lads, photo, onClose }: { lads: number[]; photo: 
     c.width = SIZE.w;
     c.height = SIZE.h;
     const ctx = c.getContext("2d")!;
-    const base = await load(`/_next/image?url=${encodeURIComponent(originalImage(lad))}&w=2048&q=75`);
+    const base = await load(optimized(originalImage(lad), 2048));
     ctx.drawImage(base, 0, 0, SIZE.w, SIZE.h);
     if (grey) {
       const px = ctx.getImageData(0, 0, SIZE.w, SIZE.h);

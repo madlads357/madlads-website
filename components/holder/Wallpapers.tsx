@@ -6,6 +6,7 @@ import { CloseIcon } from "@/components/Icons";
 import { STACKED } from "@/components/Logo";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import { originalImage, thumbImage } from "@/lib/madlads";
+import { optimized, type ImageWidth } from "@/lib/image-widths";
 import "./meme-vault.css";
 
 // Wallpapers (from the backpack), like the DeGods gallery's: a phone wallpaper, a desktop wallpaper and an
@@ -20,10 +21,10 @@ type Format = "phone" | "watch" | "desktop" | "banner";
 // `src`: the width of the LAD we fetch (an image-server size), just above what is drawn: the phone draws the
 // art 1179 px wide, the banner only 400 px. Fetching 2048 px for everything made the first load slow (the
 // server converts a multi-MB PNG on the first request) and heavy on a phone's memory.
-const FORMATS: Record<Format, { label: string; name: string; w: number; h: number; file: string; src: number }> = {
+const FORMATS: Record<Format, { label: string; name: string; w: number; h: number; file: string; src: ImageWidth }> = {
   phone: { label: "Phone", name: "phone wallpaper", w: 1179, h: 2556, file: "phone", src: 1200 },
-  watch: { label: "Watch", name: "watch face", w: 416, h: 496, file: "watch", src: 750 }, // Apple Watch 46 mm, Photos face (smaller watches crop it a little)
-  desktop: { label: "Desktop", name: "desktop wallpaper", w: 3840, h: 2160, file: "desktop", src: 1920 },
+  watch: { label: "Watch", name: "watch face", w: 416, h: 496, file: "watch", src: 640 }, // Apple Watch 46 mm, Photos face (smaller watches crop it a little)
+  desktop: { label: "Desktop", name: "desktop wallpaper", w: 3840, h: 2160, file: "desktop", src: 2048 },
   banner: { label: "X banner", name: "X banner", w: 1500, h: 500, file: "x-banner", src: 640 },
 };
 
@@ -37,7 +38,7 @@ const readable = ([r, g, b]: Rgb): LogoColor => (0.299 * r + 0.587 * g + 0.114 *
 
 // Full-size LADS through our image server (same origin, so the canvas can read them), loaded once.
 const cache = new Map<string, Promise<HTMLImageElement>>();
-export const loadLad = (id: number, width = 2048) => {
+export const loadLad = (id: number, width: ImageWidth = 2048) => {
   const key = `${id}:${width}`;
   if (!cache.has(key)) {
     // One quiet retry: the first request for a LAD can time out while the image server converts it, and the
@@ -47,7 +48,7 @@ export const loadLad = (id: number, width = 2048) => {
         const img = new window.Image();
         img.onload = () => resolve(img);
         img.onerror = () => (left > 0 ? window.setTimeout(() => attempt(left - 1).then(resolve, reject), 800) : reject(new Error(`LAD #${id}`)));
-        img.src = `/_next/image?url=${encodeURIComponent(originalImage(id))}&w=${width}&q=75`;
+        img.src = optimized(originalImage(id), width);
       });
     const p = attempt(1);
     p.catch(() => cache.delete(key));

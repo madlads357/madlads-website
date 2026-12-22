@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 import { lads, ladImage, type Lad } from "@/data/lads";
 import { SearchIcon } from "./Icons";
 
 // Homepage preview of the Mad Lads. Quick filters work on the preview set;
-// pressing Enter in the search opens the full explorer on /madlads.
+// pressing Enter in the search opens the full explorer on /madlads. A Lad opens its own page.
 const filters: { label: string; test: (l: Lad) => boolean }[] = [
   { label: "All", test: () => true },
   { label: "LADS", test: (l) => l.gender === "Male" && l.type !== "Skull" },
@@ -67,7 +68,8 @@ export function RosterPreview() {
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-5">
         {shown.map((l, i) => (
           <li key={l.id} className="reveal" style={{ "--i": i % 5 } as CSSProperties}>
-            <figure className="group relative aspect-[4/5] overflow-hidden rounded-[4px] bg-sunken">
+            {/* no prefetch: 20 pages would be built on the server for every visitor who scrolls by */}
+            <Link href={`/madlads/${l.id}`} prefetch={false} className="group relative block aspect-[4/5] overflow-hidden rounded-[4px] bg-sunken">
               <Image
                 src={ladImage(l.id)}
                 alt={`MAD LADS #${l.id}, ${l.type}${l.gender === "Female" ? " Lassie" : ""}, ${l.background} background`}
@@ -75,10 +77,10 @@ export function RosterPreview() {
                 sizes="(min-width: 1024px) 16vw, (min-width: 640px) 25vw, 33vw"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-rotate-1"
               />
-              <figcaption className="absolute bottom-2 left-2 rounded-[3px] bg-white px-2 py-1 text-xs font-semibold text-night">
+              <span className="absolute bottom-2 left-2 rounded-[3px] bg-white px-2 py-1 text-xs font-semibold text-night">
                 #{l.id}
-              </figcaption>
-            </figure>
+              </span>
+            </Link>
           </li>
         ))}
         {shown.length === 0 && (

@@ -9,6 +9,7 @@ import Image from "next/image";
 import type { GeoJSONSource, Map as MapboxMap, Marker, Popup } from "mapbox-gl";
 import type { MapCity, MapData, MapPin, MyPin } from "@/lib/db";
 import { thumbImage } from "@/lib/madlads";
+import { optimized } from "@/lib/image-widths";
 import { PinDialog, countryName } from "./PinDialog";
 
 type PointFeature = { properties: Record<string, unknown> | null; geometry: { coordinates: number[] } }; // what Mapbox hands back for a point
@@ -23,7 +24,7 @@ const LABEL = "#8b8171";
 const CITY_LABEL = "#4d473e";
 
 // The pin's Lad as a small round image (Next's image optimizer, so a 400 px thumbnail never goes to a 48 px circle).
-const avatar = (lad: number, w = 96) => `/_next/image?url=${encodeURIComponent(thumbImage(lad))}&w=${w}&q=70`;
+const avatar = (lad: number) => optimized(thumbImage(lad), 160, 70);
 const cityKey = (c: MapCity) => `${c.city}|${c.country}|${c.lat}|${c.lng}`; // by place: two cities can share a name (Portland, US)
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10_000 ? 0 : 1)}k` : String(n));

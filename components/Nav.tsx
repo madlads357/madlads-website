@@ -11,6 +11,7 @@ import { links, nav } from "@/data/site";
 import { PHOTO_EVENT, PHOTO_KEY, readHint, type HeaderHint } from "@/lib/auth/hint";
 import { useDismiss } from "@/lib/useDismiss";
 import { thumbImage } from "@/lib/madlads";
+import { optimized } from "@/lib/image-widths";
 
 // Mirrors the Figma "Nav" component: "On Hero" (transparent, white) until the page
 // scrolls, then "On Paper" (cream, ink). Pages without a hero always use "On Paper".
@@ -28,6 +29,8 @@ export function Nav({ overHero = false }: { overHero?: boolean }) {
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
+  const header = useRef<HTMLElement>(null);
+  useDismiss(open, header, setOpen); // Esc or a tap outside closes the phone menu
 
   // Logged-in holder: name and picture from the readable hint cookie (lib/auth/hint.ts).
   const [user, setUser] = useState<HeaderHint | null>(null);
@@ -39,6 +42,7 @@ export function Nav({ overHero = false }: { overHero?: boolean }) {
 
   return (
     <header
+      ref={header}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${light ? "bg-transparent text-white" : "border-b border-line bg-paper/95 text-ink backdrop-blur"
         }`}
     >
@@ -147,7 +151,7 @@ function Account({ user, light }: { user: HeaderHint; light: boolean }) {
         <span className="relative block size-9 overflow-hidden rounded-full bg-sunken md:size-10">
           {lad && (
             // Small optimized thumbnail through the site's image optimizer
-            <img src={`/_next/image?url=${encodeURIComponent(thumbImage(lad))}&w=96&q=70`} alt="" className="size-full object-cover" />
+            <img src={optimized(thumbImage(lad), 160, 70)} alt="" className="size-full object-cover" />
           )}
         </span>
         <span className="hidden max-w-[140px] truncate text-[15px] font-semibold sm:block">{user.name}</span>

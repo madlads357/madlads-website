@@ -6,6 +6,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type React
 import { flushSync } from "react-dom";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import { ONE_OF_ONE_TYPES, loadCollection, originalImage, thumbImage, type Collection } from "@/lib/madlads";
+import { optimized } from "@/lib/image-widths";
 import { CloseIcon, SearchIcon } from "./Icons";
 
 const PAGE = 60;
@@ -242,6 +243,15 @@ export function MadLadsExplorer() {
       null,
       () => inView(document.querySelector(`[data-lad="${open}"]`)),
     );
+  // A random Lad among the ones shown (filters included), never the same twice in a row.
+  const lastRandom = useRef(0);
+  const openRandom = () => {
+    const pool = results.length > 1 ? results.filter((l) => l[0] !== lastRandom.current) : results;
+    if (!pool.length) return;
+    const id = pool[Math.floor(Math.random() * pool.length)][0];
+    lastRandom.current = id;
+    morph(() => setOpen(id), inView(document.querySelector(`[data-lad="${id}"]`)));
+  };
   const step = (d: number) => {
     if (openIndex < 0) return;
     const next = results[openIndex + d];
@@ -299,6 +309,17 @@ export function MadLadsExplorer() {
           <p className="hidden shrink-0 px-2 text-sm text-muted md:block" aria-live="polite">
             <span className="font-semibold text-ink tabular-nums">{data ? fmt(results.length) : "9,971"}</span> {data && results.length === 1 ? "LAD" : "LADS"}
           </p>
+          <button
+            type="button"
+            onClick={openRandom}
+            disabled={!results.length}
+            aria-label="Open a random LAD"
+            title="Random LAD"
+            className="flex h-10 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors hover:bg-sunken disabled:opacity-35 md:px-3.5"
+          >
+            <ShuffleIcon className="size-4" />
+            <span className="hidden md:inline">Random</span>
+          </button>
           <SortMenu sort={sort} setSort={setSort} />
           <div className="hidden shrink-0 rounded-xl bg-sunken p-1 sm:flex" role="group" aria-label="Grid density">
             {(["comfy", "compact"] as const).map((d) => (
@@ -328,7 +349,7 @@ export function MadLadsExplorer() {
                 }`}
             >
               {label}
-              <span className={`text-xs tabular-nums ${quick === key ? "text-white/60" : "text-muted"}`}>{data ? fmt(quickCounts[key]) : ""}</span>
+              <span className={`text-xs tabular-nums ${quick === key ? "opacity-60" : "text-muted"}`}>{data ? fmt(quickCounts[key]) : ""}</span>
             </button>
           ))}
           {(activeCount > 0 || quick !== "all" || q) && (
@@ -622,7 +643,7 @@ function Chip({ label, count, on, onClick }: { label: string; count: number; on:
         }`}
     >
       {label}
-      <span className={`text-[11px] tabular-nums ${on ? "text-white/60" : "text-muted"}`}>{fmt(count)}</span>
+      <span className={`text-[11px] tabular-nums ${on ? "opacity-60" : "text-muted"}`}>{fmt(count)}</span>
     </button>
   );
 }
@@ -639,7 +660,7 @@ function Swatch({ label, color, count, on, onClick }: { label: string; color: st
     >
       <span className="size-6 shrink-0 rounded-lg ring-1 ring-black/10" style={{ background: color }} aria-hidden />
       <span className="min-w-0 flex-1 truncate font-medium">{label}</span>
-      <span className={`text-[11px] tabular-nums ${on ? "text-white/60" : "text-muted"}`}>{fmt(count)}</span>
+      <span className={`text-[11px] tabular-nums ${on ? "opacity-60" : "text-muted"}`}>{fmt(count)}</span>
     </button>
   );
 }
@@ -706,6 +727,7 @@ function LongList({
 /* ------------------------------------------------------------ Filter sheet (mobile) */
 function FilterSheet({ children, onClose, onReset, total, active }: { children: ReactNode; onClose: () => void; onReset: () => void; total: number; active: number }) {
   const sheet = useRef<HTMLDivElement>(null);
+  useDialogFocus(sheet);
   const drag = useRef<{ y: number; dy: number } | null>(null);
 
   useEffect(() => {
@@ -757,7 +779,7 @@ function FilterSheet({ children, onClose, onReset, total, active }: { children: 
             <p className="t-h3">
               Filters {active > 0 && <span className="ml-1 align-middle text-sm font-semibold text-accent">{active} active</span>}
             </p>
-            <button type="button" onClick={onClose} onPointerDown={(e) => e.stopPropagation()} aria-label="Close filters" className="grid size-10 place-items-center rounded-full hover:bg-sunken">
+            <button type="button" onClick={onClose} onPointerDown={(e) => e.stopPropagation()} aria-label="Close filters" data-autofocus className="grid size-10 place-items-center rounded-full hover:bg-sunken">
               <CloseIcon className="size-5" />
             </button>
           </div>
@@ -795,7 +817,7 @@ export function LadDialog({
   action?: ReactNode; // an extra button above the tip (e.g. "Use as passport photo" in the holder area)
 }) {
   const id = lad[0];
-  const [loaded, setLoaded] = useState<number | null>(null); // which Lad's full-size image has finished loading
+  const [loaded, setLoaded] = useState<number | null>(null); // which Lad's large image has finished loading
   const swipeX = useRef<number | null>(null); // touch: swipe the picture left/right to browse
   const dialog = useRef<HTMLDivElement>(null);
   useDialogFocus(dialog);
@@ -848,11 +870,15 @@ export function LadDialog({
         >
           {/* keyed by Lad: the preview must change with the arrows, not keep the first Lad opened */}
           <Thumb key={`preview-${id}`} id={id} sizes="(min-width: 768px) 50vw, 100vw" />
-          {/* Plain <img>: the 5 MB original fades in over the optimized thumbnail. */}
+          {/* The large picture (about 80 KB; the original is 5 MB) fades in over the thumbnail. Same size as on the
+              Lad's page, so it is only converted once. If the image server fails, the original is used. */}
           <img
             key={id}
-            src={originalImage(id)}
-            alt={`MAD LADS #${id}`}
+            src={optimized(originalImage(id), 1200)}
+            alt=""
+            onError={(e) => {
+              if (e.currentTarget.src !== originalImage(id)) e.currentTarget.src = originalImage(id);
+            }}
             onLoad={() => setLoaded(id)}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${loaded === id ? "opacity-100" : "opacity-0"}`}
           />
@@ -878,17 +904,27 @@ export function LadDialog({
               if (vi < 0) return null;
               const pct = (share[ti] / total) * 100;
               return (
-                <div key={t.name}>
-                  <TraitCard onClick={onFilter && (() => onFilter(ti, vi))} title={`See every LAD with ${t.name}: ${t.values[vi]}`}>
-                    <dt className="t-eyebrow text-muted">{t.name}</dt>
-                    <dd className="font-semibold leading-tight">{t.values[vi]}</dd>
-                    <dd className="mt-auto pt-1">
-                      <span className="block h-1 overflow-hidden rounded-full bg-sunken">
-                        <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.max(2, Math.min(100, pct))}%` }} />
-                      </span>
-                      <span className="mt-1 block text-[11px] text-muted">{share[ti] === 1 ? "1 of 1" : `${fmt(share[ti])} LADS · ${pct.toFixed(pct < 1 ? 2 : 1)}%`}</span>
-                    </dd>
-                  </TraitCard>
+                <div
+                  key={t.name}
+                  className={`relative flex h-full flex-col gap-1 rounded-xl bg-surface p-3 ring-1 ring-line ${onFilter ? "transition-all hover:-translate-y-0.5 hover:ring-ink" : ""}`}
+                >
+                  <dt className="t-eyebrow text-muted">{t.name}</dt>
+                  <dd className="leading-tight font-semibold">
+                    {onFilter ? (
+                      // the button covers the whole card (after:inset-0)
+                      <button type="button" onClick={() => onFilter(ti, vi)} title={`See every LAD with ${t.name}: ${t.values[vi]}`} className="text-left after:absolute after:inset-0 after:rounded-xl">
+                        {t.values[vi]}
+                      </button>
+                    ) : (
+                      t.values[vi]
+                    )}
+                  </dd>
+                  <dd className="mt-auto pt-1">
+                    <span className="block h-1 overflow-hidden rounded-full bg-sunken">
+                      <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.max(2, Math.min(100, pct))}%` }} />
+                    </span>
+                    <span className="mt-1 block text-[11px] text-muted">{share[ti] === 1 ? "1 of 1" : `${fmt(share[ti])} LADS · ${pct.toFixed(pct < 1 ? 2 : 1)}%`}</span>
+                  </dd>
                 </div>
               );
             })}
@@ -912,18 +948,6 @@ export function LadDialog({
         </div>
       </div>
     </div>
-  );
-}
-
-// A trait in the dialog: a button that filters the grid, or a plain card when there's no grid to filter.
-function TraitCard({ onClick, title, children }: { onClick?: () => void; title: string; children: ReactNode }) {
-  const cls = "flex h-full w-full flex-col gap-1 rounded-xl bg-surface p-3 text-left ring-1 ring-line";
-  return onClick ? (
-    <button type="button" onClick={onClick} title={title} className={`${cls} transition-all hover:-translate-y-0.5 hover:ring-ink`}>
-      {children}
-    </button>
-  ) : (
-    <div className={cls}>{children}</div>
   );
 }
 
@@ -951,6 +975,11 @@ const FilterIcon = ({ className }: { className?: string }) => (
 const SortIcon = ({ className }: { className?: string }) => (
   <svg {...stroke} className={className}>
     <path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4" />
+  </svg>
+);
+const ShuffleIcon = ({ className }: { className?: string }) => (
+  <svg {...stroke} className={className}>
+    <path d="M3 7h3.5c2 0 3.3 1 4.3 2.6l2.4 4.8C14.2 16 15.5 17 17.5 17H21M3 17h3.5c2 0 3.3-1 4.3-2.6M13.200 9.600C14.2 8 15.5 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3" />
   </svg>
 );
 const Chevron = ({ className }: { className?: string }) => (

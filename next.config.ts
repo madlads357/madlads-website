@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { DEVICE_WIDTHS, SMALL_WIDTHS } from "./lib/image-widths";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false, // don't advertise the framework
@@ -23,10 +24,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [70, 75],
-    // Few widths = few Vercel "transformations" (each source image x width x format counts against the free tier).
-    // Next picks the smallest width that fits, so 3 big steps plus 2 small ones cover every layout.
-    deviceSizes: [640, 1080, 1920],
-    imageSizes: [160, 320],
+    // The widths live in lib/image-widths.ts, shared with the code that builds image URLs by hand.
+    deviceSizes: [...DEVICE_WIDTHS],
+    imageSizes: [...SMALL_WIDTHS],
     // Mad Lads art is loaded on demand by number — never bundled with the site.
     remotePatterns: [
       { protocol: "https", hostname: "prod-image-cdn.tensor.trade", pathname: "/images/**" },

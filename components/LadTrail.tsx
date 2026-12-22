@@ -1,17 +1,18 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { thumbImage } from "@/lib/madlads";
+import { ladImage, lads } from "@/data/lads";
+import { optimized } from "@/lib/image-widths";
 
-// Moving the mouse over the area leaves a trail of random Mad Lads that pop in and fade away.
+// Moving the mouse over the area leaves a trail of Mad Lads that pop in and fade away.
 // Mouse/pen only, off for reduced motion. A small pool of <img> is reused (no React re-render);
-// images are small optimized thumbnails, fetched only once the pointer first enters.
+// images are fetched only once the pointer first enters. They are the homepage's own Lads, at a size the
+// marquee already uses: no extra image to convert (random ones from all 9,971 would cost thousands).
 const POOL = 14;
 const GAP = 90; // px of pointer travel between two Lads
-const TOTAL = 9971;
 
-const src = (id: number) => `/_next/image?url=${encodeURIComponent(thumbImage(id))}&w=256&q=70`;
-const randomIds = (n: number) => Array.from({ length: n }, () => 1 + Math.floor(Math.random() * TOTAL));
+const src = (id: number) => optimized(ladImage(id), 320);
+const shuffledIds = () => lads.map((l) => ({ id: l.id, at: Math.random() })).sort((a, b) => a.at - b.at).map((l) => l.id);
 
 export function LadTrail({ children, className = "" }: { children: ReactNode; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -29,7 +30,7 @@ export function LadTrail({ children, className = "" }: { children: ReactNode; cl
     s.on = e.pointerType !== "touch" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     s.last = null;
     if (!s.on || s.ids.length) return;
-    s.ids = randomIds(POOL * 3);
+    s.ids = shuffledIds();
     s.ids.forEach((id) => (new Image().src = src(id))); // warm the cache
   };
 
