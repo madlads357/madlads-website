@@ -24,6 +24,10 @@ export const links = {
   legalEmail: "mailto:legalmadlads@gmail.com",
 };
 
+// One Lad on the marketplaces, by its on-chain address (lib/madlads-server.ts, mintOf).
+export const itemOnMagicEden = (mint: string) => `https://magiceden.io/item-details/${mint}`;
+export const itemOnTensor = (mint: string) => `https://www.tensor.trade/item/${mint}`;
+
 // Spotify's player for the playlist (components/holder/Playlist.tsx).
 export const spotifyEmbed = links.playlist.replace("open.spotify.com/", "open.spotify.com/embed/");
 

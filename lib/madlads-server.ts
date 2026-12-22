@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Collection } from "@/lib/madlads";
+import mints from "@/data/mints.json"; // made by scripts/build-mints.mjs; only the server reads it
 
 type Indexed = Collection & {
   byId: Map<number, number[]>;
@@ -19,6 +20,9 @@ export function collection(): Indexed {
   cache = { ...c, byId: new Map(c.lads.map((l) => [l[0], l])), counts };
   return cache;
 }
+
+/** A Lad's on-chain address, or null for the few that are not in the on-chain collection. */
+export const mintOf = (id: number): string | null => (mints as (string | null)[])[id - 1] ?? null;
 
 // Lads that share this one's rarest trait (among traits at least `n` others have): the "same style" row on
 // a Lad's page. The next numbers after it, going round, so each page links to different ones.

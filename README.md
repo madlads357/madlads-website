@@ -20,7 +20,7 @@ Browsing needs no wallet and no account. Holders log in with Backpack to open th
 | --- | --- |
 | **Home** `/` | Hero video, a Mad Lads preview, the manifesto and stats, a marquee of Lads, a Lore teaser, the art (1/1s and specials), the holders section, the latest MAD News, Backpack and the FAQ. The “Bolt strike” intro plays each time the page is opened. |
 | **Lore** `/lore` | “The story so far”: nine chapters from the mint (April 2023) to three years MAD, then **Beyond the screen**: real-life photos on a pinned horizontal reel and meetup videos. |
-| **Mad Lads** `/madlads` | The explorer: all 9,971 Lads, search by number, 16 trait filters, sort, a random Lad, and a page for every Lad (`/madlads/1234`) with others that share its rarest trait. |
+| **Mad Lads** `/madlads` | The explorer: all 9,971 Lads, search by number, 16 trait filters, sort, a random Lad, and a page for every Lad (`/madlads/1234`) with links to Magic Eden and Tensor, and others that share its rarest trait. |
 | **Holders** `/holders` | Log in with Backpack, see your Lads and “Days MAD”, link your X and Discord, and open your backpack: **Passport**, **Wallpapers**, **Dressing room**, **Playlist**, **Memes**, the **Holder map**, plus MAD News, Discord and Games. |
 | **Shared passport** `/p/<code>` | The public page behind a passport share link, with its own link-preview card. |
 | **Privacy** and **Terms** | `/privacy`, `/terms`. Written for the code as it is: they change when the code does. |
@@ -114,6 +114,7 @@ Register these redirect URLs on the providers: `https://madlads.com/api/accounts
 
 ```bash
 npm run data:madlads   # rebuild public/data/madlads.json from the official S3 metadata
+npm run data:mints     # rebuild data/mints.json, the on-chain address of every Lad (needs HELIUS_API_KEY)
 ```
 
 ## Editing content

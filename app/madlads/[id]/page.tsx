@@ -5,9 +5,11 @@ import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/Button";
+import { MagicEdenLogo, TensorLogo } from "@/components/Icons";
 import { ONE_OF_ONE_TYPES, originalImage, thumbImage } from "@/lib/madlads";
-import { collection, ladTraits, similarLads } from "@/lib/madlads-server";
+import { collection, ladTraits, mintOf, similarLads } from "@/lib/madlads-server";
 import { siteUrl } from "@/lib/site-url";
+import { itemOnMagicEden, itemOnTensor } from "@/data/site";
 
 // One Lad's own page: /madlads/4144. Built the first time it is visited, then served ready-made.
 // Shareable (its own preview image) and findable ("Mad Lad 4144" in search results).
@@ -55,6 +57,7 @@ export default async function LadPage({ params }: Props) {
   const { byId, lads } = collection();
   const prev = byId.has(l.id - 1) ? l.id - 1 : null;
   const next = byId.has(l.id + 1) ? l.id + 1 : null;
+  const mint = mintOf(l.id);
   const similar = similarLads(l.id);
   const post = `https://x.com/intent/post?${new URLSearchParams({ text: `MAD LADS #${l.id}. Everyone’s MAD here.`, url: `${siteUrl}/madlads/${l.id}` })}`;
   const badge = l.type === "Skull" ? "Skull" : l.type && ONE_OF_ONE_TYPES.includes(l.type) ? "1/1" : null;
@@ -100,14 +103,29 @@ export default async function LadPage({ params }: Props) {
               ))}
             </dl>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Button href={`/madlads?id=${l.id}`}>Open in the explorer</Button>
-              <Button href={originalImage(l.id)} variant="secondary" external>
-                Full-resolution image ↗
-              </Button>
-              <Button href={post} variant="secondary" external>
-                Post on X ↗
-              </Button>
+            <div className="flex flex-col gap-6">
+              {/* "View", not "Buy": most Lads are not for sale, the marketplace shows if this one is */}
+              {mint && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button href={itemOnMagicEden(mint)} title="View on Magic Eden" external>
+                    View on <MagicEdenLogo className="-my-1 h-[18px] w-auto" />
+                  </Button>
+                  <Button href={itemOnTensor(mint)} variant="secondary" title="View on Tensor" external>
+                    View on <TensorLogo className="-my-1 h-5 w-auto" />
+                  </Button>
+                </div>
+              )}
+              <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-accent">
+                <Link href={`/madlads?id=${l.id}`} className="underline underline-offset-4">
+                  Open in the explorer
+                </Link>
+                <a href={originalImage(l.id)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                  Full-resolution image ↗
+                </a>
+                <a href={post} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                  Post on X ↗
+                </a>
+              </div>
             </div>
 
             <nav aria-label="Other LADS" className="flex justify-between border-t border-line pt-6 text-sm font-semibold">

@@ -12,6 +12,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "data:madlads": "node scripts/build-madlads-data.mjs",
+    "data:mints": "node scripts/build-mints.mjs",
     "db:setup": "node scripts/db-setup.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "db:seed-map": "node scripts/seed-map-pins.mjs"
