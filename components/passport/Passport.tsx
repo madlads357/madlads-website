@@ -213,7 +213,7 @@ function IdentityPage({ data }: { data: PassportData }) {
       {/* Photo on the left, the Lad number beside it; the stamp lands across the photo's edge */}
       <span className="relative mt-[7cqw] flex gap-[5cqw]">
         <span className="relative block aspect-[4/5] w-[48cqw] shrink-0 overflow-hidden rounded-[2.4cqw] bg-sunken ring-1 ring-black/10">
-          <Image src={thumbImage(data.photo)} alt={`MAD LADS #${data.photo}`} fill sizes="300px" className="object-cover" />
+          <Image src={thumbImage(data.photo)} alt={`MAD LADS #${data.photo}`} fill unoptimized className="object-cover" />
         </span>
         <span className="flex flex-col gap-[1.2cqw] pt-[1cqw]">
           <span className="text-[2.8cqw] font-semibold tracking-[0.2em] text-accent">LAD NO.</span>

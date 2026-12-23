@@ -31,7 +31,7 @@ const jsonLd = {
       url: siteUrl,
       logo: `${siteUrl}/icon.png`,
       description: "10,000 MAD LADS on Solana. The collection by Backpack.",
-      sameAs: [links.x, links.discord, links.newsletter, links.magicEden, links.tensor],
+      sameAs: [links.x, links.discord, links.newsletter, links.magicEden, links.tensor, links.openSea],
       parentOrganization: { "@type": "Organization", name: "Backpack", url: links.backpack },
     },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, name: "MAD LADS", url: siteUrl, publisher: { "@id": `${siteUrl}/#organization` } },

@@ -99,8 +99,8 @@ const sections: LegalSection[] = [
           {ext("https://www.spotify.com/legal/privacy-policy/", "privacy policy")} and cookies then apply to it.
         </p>
         <p>
-          Thumbnails of the art and the news covers are fetched by our server, so your browser doesn’t contact those sources. When you open a MAD LADS at full
-          size, the original image loads directly from the collection’s public storage on Amazon Web Services.
+          Pictures of the MAD LADS load directly from Tensor’s image server, or from the collection’s public storage on Amazon Web Services for the original size.
+          The covers of MAD News load from Substack. Like any website you visit, these services receive your IP address when your browser asks for a picture.
         </p>
       </>
     ),
@@ -110,7 +110,7 @@ const sections: LegalSection[] = [
     title: "Other sites",
     body: (
       <p>
-        When you follow a link to another service, like MAD News on Substack, Magic Eden, Tensor, FoxySwap, Backpack, X or Discord, that service’s own privacy
+        When you follow a link to another service, like MAD News on Substack, Magic Eden, Tensor, OpenSea, FoxySwap, Backpack, X or Discord, that service’s own privacy
         policy applies. Subscribing to {ext(links.newsletter, "MAD News")} happens on Substack, not on this site.
       </p>
     ),

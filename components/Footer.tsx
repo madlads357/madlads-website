@@ -20,6 +20,7 @@ const columns: { title: string; items: FooterLink[] }[] = [
     items: [
       { label: "Magic Eden", href: links.magicEden, external: true },
       { label: "Tensor", href: links.tensor, external: true },
+      { label: "OpenSea", href: links.openSea, external: true },
       { label: "FoxySwap", href: links.foxySwap, note: "P2P", external: true },
     ],
   },

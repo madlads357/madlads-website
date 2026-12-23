@@ -35,7 +35,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 async function render(canvas: HTMLCanvasElement, opts: { photo: number; name: string; line: string; qr: string | null; font: string }) {
   const { photo, name, line, qr, font } = opts;
-  const img = await loadLad(photo, 1200); // shown in a 330 px square: no need for the full-size picture
+  const img = await loadLad(photo);
   const bg = backgroundOf(img);
   canvas.width = W;
   canvas.height = H;
@@ -286,7 +286,7 @@ export function Badge({ lads, photo, name, since, onClose }: { lads: number[]; p
                   aria-label={`MAD LADS #${id}`}
                   className={`relative size-14 shrink-0 snap-start overflow-hidden rounded-lg bg-sunken ring-2 transition ${picked === id ? "-translate-y-0.5 shadow-md ring-red" : "ring-transparent hover:-translate-y-0.5"}`}
                 >
-                  <Image src={thumbImage(id)} alt="" fill sizes="56px" quality={70} className="object-cover" />
+                  <Image src={thumbImage(id)} alt="" fill unoptimized className="object-cover" />
                 </button>
               ))}
             </div>

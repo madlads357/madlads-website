@@ -441,7 +441,7 @@ const faq = [
   },
   {
     q: "How can I get a MAD LADS?",
-    a: "MAD LADS trade on NFT marketplaces such as Magic Eden and Tensor. Always check you are on the verified MAD LADS collection before buying.",
+    a: "MAD LADS trade on NFT marketplaces such as Magic Eden, Tensor and OpenSea. Always check you are on the verified MAD LADS collection before buying.",
   },
   {
     q: "How do I trade a LAD peer-to-peer safely?",

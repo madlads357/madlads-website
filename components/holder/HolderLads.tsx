@@ -156,7 +156,7 @@ function MoreCard({ bg, label, hint, onClick }: { bg: number; label: string; hin
       onClick={onClick}
       className="group relative flex aspect-[4/5] w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-xl bg-night text-white shadow-[-10px_0_18px_-10px_rgba(17,17,17,0.45)] transition-transform duration-300 ease-out hover:-translate-y-1"
     >
-      <Image src={thumbImage(bg)} alt="" fill sizes="140px" quality={70} className="scale-125 object-cover blur-[6px]" />
+      <Image src={thumbImage(bg)} alt="" fill unoptimized className="scale-125 object-cover blur-[6px]" />
       <span className="absolute inset-0 bg-night/55 transition-colors duration-300 group-hover:bg-accent/85" aria-hidden />
       <span className="relative text-[clamp(1.5rem,2.6vw,2rem)] leading-none font-bold tracking-[-0.04em] tabular-nums">{label}</span>
       <span className="relative text-xs font-semibold text-white/80 group-hover:text-white">{hint}</span>

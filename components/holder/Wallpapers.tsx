@@ -5,8 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CloseIcon } from "@/components/Icons";
 import { STACKED } from "@/components/Logo";
 import { useDialogFocus } from "@/lib/useDialogFocus";
-import { originalImage, thumbImage } from "@/lib/madlads";
-import { optimized, type ImageWidth } from "@/lib/image-widths";
+import { canvasImage, thumbImage } from "@/lib/madlads";
 import "./meme-vault.css";
 
 // Wallpapers (from the backpack), like the DeGods gallery's: a phone wallpaper, a desktop wallpaper and an
@@ -18,14 +17,11 @@ export const MAX_ID = 9971;
 const BANNER_MAX = 3; // LADS side by side on the X banner
 
 type Format = "phone" | "watch" | "desktop" | "banner";
-// `src`: the width of the LAD we fetch (an image-server size), just above what is drawn: the phone draws the
-// art 1179 px wide, the banner only 400 px. Fetching 2048 px for everything made the first load slow (the
-// server converts a multi-MB PNG on the first request) and heavy on a phone's memory.
-const FORMATS: Record<Format, { label: string; name: string; w: number; h: number; file: string; src: ImageWidth }> = {
-  phone: { label: "Phone", name: "phone wallpaper", w: 1179, h: 2556, file: "phone", src: 1200 },
-  watch: { label: "Watch", name: "watch face", w: 416, h: 496, file: "watch", src: 640 }, // Apple Watch 46 mm, Photos face (smaller watches crop it a little)
-  desktop: { label: "Desktop", name: "desktop wallpaper", w: 3840, h: 2160, file: "desktop", src: 2048 },
-  banner: { label: "X banner", name: "X banner", w: 1500, h: 500, file: "x-banner", src: 640 },
+const FORMATS: Record<Format, { label: string; name: string; w: number; h: number; file: string }> = {
+  phone: { label: "Phone", name: "phone wallpaper", w: 1179, h: 2556, file: "phone" },
+  watch: { label: "Watch", name: "watch face", w: 416, h: 496, file: "watch" }, // Apple Watch 46 mm, Photos face (smaller watches crop it a little)
+  desktop: { label: "Desktop", name: "desktop wallpaper", w: 3840, h: 2160, file: "desktop" },
+  banner: { label: "X banner", name: "X banner", w: 1500, h: 500, file: "x-banner" },
 };
 
 export type Rgb = [number, number, number];
@@ -36,25 +32,24 @@ type LogoColor = "black" | "white" | "red" | "off";
 export const LOGO_COLORS: Record<Exclude<LogoColor, "off">, string> = { black: "#111111", white: "#ffffff", red: "#f62038" };
 const readable = ([r, g, b]: Rgb): LogoColor => (0.299 * r + 0.587 * g + 0.114 * b > 150 ? "black" : "white"); // the one that reads on this LAD
 
-// Full-size LADS through our image server (same origin, so the canvas can read them), loaded once.
-const cache = new Map<string, Promise<HTMLImageElement>>();
-export const loadLad = (id: number, width: ImageWidth = 2048) => {
-  const key = `${id}:${width}`;
-  if (!cache.has(key)) {
-    // One quiet retry: the first request for a LAD can time out while the image server converts it, and the
-    // second one then finds it ready.
+// Full-size LADS (~5 MB) from the collection's storage, which lets a canvas read them. Loaded once.
+const cache = new Map<number, Promise<HTMLImageElement>>();
+export const loadLad = (id: number) => {
+  if (!cache.has(id)) {
+    // One quiet retry, for a connection that drops.
     const attempt = (left: number) =>
       new Promise<HTMLImageElement>((resolve, reject) => {
         const img = new window.Image();
         img.onload = () => resolve(img);
         img.onerror = () => (left > 0 ? window.setTimeout(() => attempt(left - 1).then(resolve, reject), 800) : reject(new Error(`LAD #${id}`)));
-        img.src = optimized(originalImage(id), width);
+        img.crossOrigin = "anonymous";
+        img.src = canvasImage(id);
       });
     const p = attempt(1);
-    p.catch(() => cache.delete(key));
-    cache.set(key, p);
+    p.catch(() => cache.delete(id));
+    cache.set(id, p);
   }
-  return cache.get(key)!;
+  return cache.get(id)!;
 };
 
 // The art's background color: the average of its top edge, the part that meets the plain fill.
@@ -118,7 +113,7 @@ export function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, h:
 
 async function render(canvas: HTMLCanvasElement, format: Format, ids: number[], choice: LogoColor | "auto") {
   const { w: W, h: H } = FORMATS[format];
-  const imgs = await Promise.all(ids.map((id) => loadLad(id, FORMATS[format].src)));
+  const imgs = await Promise.all(ids.map((id) => loadLad(id)));
   const bgs = imgs.map(backgroundOf);
   canvas.width = W;
   canvas.height = H;
@@ -334,7 +329,7 @@ export function Wallpapers({ lads, photo, onClose }: { lads: number[]; photo: nu
                     aria-label={`MAD LADS #${id}`}
                     className={`relative size-14 shrink-0 snap-start overflow-hidden rounded-lg bg-sunken ring-2 transition ${n >= 0 ? "-translate-y-0.5 shadow-md ring-red" : "ring-transparent hover:-translate-y-0.5 hover:ring-ink/30"}`}
                   >
-                    <Image src={thumbImage(id)} alt="" fill sizes="56px" quality={70} className="object-cover" />
+                    <Image src={thumbImage(id)} alt="" fill unoptimized className="object-cover" />
                     {format === "banner" && n >= 0 && (
                       <span className="absolute top-1 right-1 grid size-5 place-items-center rounded-full bg-accent text-[11px] font-bold text-white" aria-hidden>
                         {n + 1}

@@ -179,7 +179,7 @@ function NoLads({ session, hots }: { session: HolderSession; hots: string[] }) {
         <section className="flex flex-col items-start gap-4 rounded-2xl bg-surface p-6 ring-1 ring-line md:p-8">
           <p className="t-eyebrow text-accent">Not yet?</p>
           <h2 className="t-h3">Pick your LAD.</h2>
-          <p className="text-muted">MAD LADS trade on Magic Eden and Tensor. Find one you like first: every LAD has its own page.</p>
+          <p className="text-muted">MAD LADS trade on Magic Eden, Tensor and OpenSea. Find one you like first: every LAD has its own page.</p>
           <ul className="grid w-full grid-cols-5 gap-y-2 pt-1 pr-3 sm:grid-cols-6 xl:grid-cols-7" aria-label="A few MAD LADS">
             {[...picks].map((id, i) => (
               <li
@@ -188,7 +188,7 @@ function NoLads({ session, hots }: { session: HolderSession; hots: string[] }) {
                 style={{ rotate: `${TILT[i % TILT.length]}deg` }}
               >
                 <Link href={`/madlads/${id}`} className="relative block aspect-square w-full overflow-hidden rounded-xl bg-sunken ring-4 ring-surface">
-                  <Image src={thumbImage(id)} alt={`MAD LADS #${id}`} fill sizes="96px" quality={70} className="object-cover" />
+                  <Image src={thumbImage(id)} alt={`MAD LADS #${id}`} fill unoptimized className="object-cover" />
                 </Link>
               </li>
             ))}
@@ -199,6 +199,9 @@ function NoLads({ session, hots }: { session: HolderSession; hots: string[] }) {
             </Button>
             <Button href={links.tensor} variant="secondary" external>
               Tensor ↗
+            </Button>
+            <Button href={links.openSea} variant="secondary" external>
+              OpenSea ↗
             </Button>
             <Button href="/madlads" variant="secondary">
               Browse all LADS

@@ -4,8 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { CloseIcon } from "@/components/Icons";
 import { useDialogFocus } from "@/lib/useDialogFocus";
-import { loadCollection, originalImage, thumbImage, type Collection } from "@/lib/madlads";
-import { optimized } from "@/lib/image-widths";
+import { canvasImage, largeImage, loadCollection, thumbImage, type Collection } from "@/lib/madlads";
 import { accessories, iconSrc, layoutSrc, type Accessory } from "@/data/dressing-room";
 import "./dressing-room.css";
 
@@ -84,20 +83,21 @@ export function DressingRoom({ lads, photo, onClose }: { lads: number[]; photo: 
     } else say(`MAD LADS go from #1 to #${MAX_ID}.`);
   };
 
-  // The final picture at full size: the Lad (through our image server, so the canvas can read it), then each accessory.
+  // The final picture at full size: the Lad (the original, which a canvas may read), then each accessory.
   const compose = async (): Promise<Blob> => {
     const load = (src: string) =>
       new Promise<HTMLImageElement>((resolve, reject) => {
         const img = new window.Image();
         img.onload = () => resolve(img);
         img.onerror = () => reject(new Error(src));
+        if (src.startsWith("https:")) img.crossOrigin = "anonymous"; // the canvas has to read it
         img.src = src;
       });
     const c = document.createElement("canvas");
     c.width = SIZE.w;
     c.height = SIZE.h;
     const ctx = c.getContext("2d")!;
-    const base = await load(optimized(originalImage(lad), 2048));
+    const base = await load(canvasImage(lad));
     ctx.drawImage(base, 0, 0, SIZE.w, SIZE.h);
     if (grey) {
       const px = ctx.getImageData(0, 0, SIZE.w, SIZE.h);
@@ -173,16 +173,17 @@ export function DressingRoom({ lads, photo, onClose }: { lads: number[]; photo: 
             <span className="absolute inset-[10px] overflow-hidden rounded-[4px] bg-sunken">
               <Image
                 key={lad}
-                src={originalImage(lad)}
+                src={thumbImage(lad)}
                 alt={`MAD LADS #${lad}`}
                 fill
                 priority
-                quality={75}
+                unoptimized
                 draggable={false}
-                sizes="(min-width: 768px) 40vw, 70vw"
                 onLoad={() => setLoaded(lad)}
                 className={`object-cover transition-[opacity,filter] duration-300 ${loaded === lad ? "opacity-100" : "opacity-0"} ${grey && !peek ? "grayscale" : ""}`}
               />
+              {/* the larger picture covers the thumbnail when it arrives */}
+              <Image key={`large-${lad}`} src={largeImage(lad)} alt="" fill loading="eager" unoptimized draggable={false} className={`object-cover ${grey && !peek ? "grayscale" : ""}`} />
               {loaded !== lad && <span className="absolute inset-0 m-auto size-10 animate-spin rounded-full border-2 border-ink/15 border-t-ink" aria-hidden />}
               {!peek &&
                 active.map((a) => (
@@ -216,7 +217,7 @@ export function DressingRoom({ lads, photo, onClose }: { lads: number[]; photo: 
                     aria-label={`Dress MAD LADS #${id}`}
                     className={`relative size-14 overflow-hidden rounded-lg bg-sunken ring-2 transition ${lad === id ? "-translate-y-0.5 shadow-md ring-red" : "ring-transparent hover:-translate-y-0.5 hover:ring-ink/30"}`}
                   >
-                    <Image src={thumbImage(id)} alt="" fill sizes="56px" quality={70} className="object-cover" />
+                    <Image src={thumbImage(id)} alt="" fill unoptimized className="object-cover" />
                   </button>
                 ))}
               </div>

@@ -9,6 +9,8 @@ node_modules/
 out/
 build/
 next-env.d.ts
+# Resized pictures, made by scripts/build-images.mjs
+public/img/
 *.tsbuildinfo
 
 # Environment variables (never commit secrets — e.g. future Matrica keys)

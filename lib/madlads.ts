@@ -25,8 +25,16 @@ const S3 = "https://madlads.s3.us-west-2.amazonaws.com/images";
 /** Full-resolution original (2048×2560 PNG, ~5 MB). */
 export const originalImage = (id: number) => `${S3}/${id}.png`;
 
-/** 400×500 thumbnail via Tensor's image CDN (~100 KB). */
-export const thumbImage = (id: number) =>
-  `https://prod-image-cdn.tensor.trade/images/slug=bd366797-5599-417a-be03-1e43a7e3fb90/400x400/freeze=false/${encodeURIComponent(
-    originalImage(id),
-  )}`;
+/** The original for a canvas: use it with crossOrigin = "anonymous". S3 allows that, Tensor doesn't. The "?canvas"
+ * keeps it apart from a copy the browser may have cached without that permission, which a canvas would refuse. */
+export const canvasImage = (id: number) => `${originalImage(id)}?canvas`;
+
+// Tensor's image CDN only makes these two sizes: any other one is an error 503.
+const tensor = (id: number, size: "400x400" | "600x600") =>
+  `https://prod-image-cdn.tensor.trade/images/slug=bd366797-5599-417a-be03-1e43a7e3fb90/${size}/freeze=false/${encodeURIComponent(originalImage(id))}`;
+
+/** 400×500 thumbnail (~100 KB). Ready to use: give next/image `unoptimized`. */
+export const thumbImage = (id: number) => tensor(id, "400x400");
+
+/** 600×750 picture (~230 KB). The first request for a LAD takes about 6 seconds, so show it over the thumbnail. */
+export const largeImage = (id: number) => tensor(id, "600x600");

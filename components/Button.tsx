@@ -8,6 +8,9 @@ const styles = {
   inverse: "bg-white text-night hover:bg-night hover:text-white",
   "inverse-red": "bg-white text-night hover:bg-accent hover:text-white",
   "inverse-outline": "border-[1.5px] border-white text-white hover:bg-white hover:text-night",
+  // Marketplace colors, a touch darker than the brands' own (#e42575, #2081e2) so the white text stays readable.
+  "magic-eden": "bg-[#de1f6e] text-white hover:bg-ink hover:text-on-ink",
+  opensea: "bg-[#1c74cc] text-white hover:bg-ink hover:text-on-ink",
 } as const;
 
 export type ButtonVariant = keyof typeof styles;

@@ -1,5 +1,5 @@
 // Rebuilds data/mints.json: the on-chain address (mint) of every Mad Lad, read from the verified collection
-// with Helius. The Lad pages use it for their Magic Eden and Tensor links. Addresses never change, so this
+// with Helius. The Lad pages use it for their Magic Eden, Tensor and OpenSea links. Addresses never change, so this
 // only has to run again if new Lads are added.
 //   npm run data:mints          (needs HELIUS_API_KEY, in the environment or .env.local)
 //

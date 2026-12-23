@@ -18,6 +18,7 @@ export const links = {
   discord: "https://discord.gg/madlads",
   magicEden: "https://magiceden.io/marketplace/mad_lads",
   tensor: "https://www.tensor.trade/trade/madlads",
+  openSea: "https://opensea.io/collection/mad-lads",
   foxySwap: "https://famousfoxes.com/foxyswap", // Famous Fox Federation — the only P2P trading tool we point people to
   pressKit: "https://drive.google.com/drive/folders/1gTZ2RnkWtsUG_QNn2NUuY3ILzSvIzgeV",
   pressEmail: "mailto:legalmadlads@gmail.com",
@@ -27,6 +28,7 @@ export const links = {
 // One Lad on the marketplaces, by its on-chain address (lib/madlads-server.ts, mintOf).
 export const itemOnMagicEden = (mint: string) => `https://magiceden.io/item-details/${mint}`;
 export const itemOnTensor = (mint: string) => `https://www.tensor.trade/item/${mint}`;
+export const itemOnOpenSea = (mint: string) => `https://opensea.io/item/solana/${mint}`;
 
 // Spotify's player for the playlist (components/holder/Playlist.tsx).
 export const spotifyEmbed = links.playlist.replace("open.spotify.com/", "open.spotify.com/embed/");

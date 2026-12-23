@@ -5,11 +5,10 @@ import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/Button";
-import { MagicEdenLogo, TensorLogo } from "@/components/Icons";
-import { ONE_OF_ONE_TYPES, originalImage, thumbImage } from "@/lib/madlads";
+import { MagicEdenLogo, OpenSeaLogo, TensorLogo } from "@/components/Icons";
+import { ONE_OF_ONE_TYPES, largeImage, originalImage, thumbImage } from "@/lib/madlads";
 import { collection, ladTraits, mintOf, similarLads } from "@/lib/madlads-server";
-import { siteUrl } from "@/lib/site-url";
-import { itemOnMagicEden, itemOnTensor } from "@/data/site";
+import { itemOnMagicEden, itemOnOpenSea, itemOnTensor } from "@/data/site";
 
 // One Lad's own page: /madlads/4144. Built the first time it is visited, then served ready-made.
 // Shareable (its own preview image) and findable ("Mad Lad 4144" in search results).
@@ -59,7 +58,6 @@ export default async function LadPage({ params }: Props) {
   const next = byId.has(l.id + 1) ? l.id + 1 : null;
   const mint = mintOf(l.id);
   const similar = similarLads(l.id);
-  const post = `https://x.com/intent/post?${new URLSearchParams({ text: `MAD LADS #${l.id}. Everyone’s MAD here.`, url: `${siteUrl}/madlads/${l.id}` })}`;
   const badge = l.type === "Skull" ? "Skull" : l.type && ONE_OF_ONE_TYPES.includes(l.type) ? "1/1" : null;
 
   return (
@@ -68,7 +66,9 @@ export default async function LadPage({ params }: Props) {
       <main id="main" className="pt-[72px] md:pt-[88px]">
         <div className="grid gap-10 px-4 py-10 md:px-page md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sunken ring-1 ring-black/5 lg:sticky lg:top-[112px] lg:self-start">
-            <Image src={originalImage(l.id)} alt={`MAD LADS #${l.id}`} fill preload quality={75} sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            {/* The thumbnail shows at once, the larger picture covers it when it arrives */}
+            <Image src={thumbImage(l.id)} alt={`MAD LADS #${l.id}`} fill preload unoptimized className="object-cover" />
+            <Image src={largeImage(l.id)} alt="" fill loading="eager" unoptimized className="object-cover" />
             {badge && <span className="absolute top-4 right-4 rounded-full bg-night/80 px-3 py-1.5 text-xs font-semibold tracking-wide text-white uppercase backdrop-blur">{badge}</span>}
           </div>
 
@@ -106,12 +106,16 @@ export default async function LadPage({ params }: Props) {
             <div className="flex flex-col gap-6">
               {/* "View", not "Buy": most Lads are not for sale, the marketplace shows if this one is */}
               {mint && (
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button href={itemOnMagicEden(mint)} title="View on Magic Eden" external>
-                    View on <MagicEdenLogo className="-my-1 h-[18px] w-auto" />
+                // Phones: the three share one row
+                <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-3">
+                  <Button href={itemOnMagicEden(mint)} variant="magic-eden" className="max-sm:gap-1.5 max-sm:px-1 max-sm:text-[13px]" title="View on Magic Eden" external>
+                    View on <MagicEdenLogo className="-my-1 h-4 w-auto sm:h-[18px]" />
                   </Button>
-                  <Button href={itemOnTensor(mint)} variant="secondary" title="View on Tensor" external>
+                  <Button href={itemOnTensor(mint)} variant="secondary" className="max-sm:gap-1.5 max-sm:px-1 max-sm:text-[13px]" title="View on Tensor" external>
                     View on <TensorLogo className="-my-1 h-5 w-auto" />
+                  </Button>
+                  <Button href={itemOnOpenSea(mint)} variant="opensea" className="max-sm:gap-1.5 max-sm:px-1 max-sm:text-[13px]" title="View on OpenSea" external>
+                    View on <OpenSeaLogo className="-my-1 h-5 w-auto" />
                   </Button>
                 </div>
               )}
@@ -121,9 +125,6 @@ export default async function LadPage({ params }: Props) {
                 </Link>
                 <a href={originalImage(l.id)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                   Full-resolution image ↗
-                </a>
-                <a href={post} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                  Post on X ↗
                 </a>
               </div>
             </div>
@@ -167,8 +168,7 @@ export default async function LadPage({ params }: Props) {
                       src={thumbImage(id)}
                       alt={`MAD LADS #${id}`}
                       fill
-                      quality={70}
-                      sizes="(min-width: 768px) 14vw, 31vw"
+                      unoptimized
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] group-hover:-rotate-1"
                     />
                     <span className="absolute bottom-2 left-2 rounded-[3px] bg-white px-2 py-1 text-xs font-semibold text-night">#{id}</span>

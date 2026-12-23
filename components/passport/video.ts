@@ -7,8 +7,7 @@
 // Timeline: closed cover (0–0.9 s) → cover turns on its spine and the book slides to the
 // centre (0.9–2.1 s) → stamps land one by one (from 2.3 s) → hold on the open passport.
 import { HORIZONTAL, STACKED } from "@/components/Logo";
-import { thumbImage } from "@/lib/madlads";
-import { optimized } from "@/lib/image-widths";
+import { canvasImage } from "@/lib/madlads";
 import { siteHost } from "@/lib/site-url";
 import { identityFields } from "./format";
 import type { PassportData } from "./Passport";
@@ -53,6 +52,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => reject(new Error(`Could not load ${src}`));
+    if (src.startsWith("https:")) img.crossOrigin = "anonymous"; // or the canvas could not be saved
     img.src = src;
   });
 }
@@ -343,7 +343,7 @@ async function buildScene(root: HTMLElement, data: PassportData): Promise<Scene>
   const [paper, ink, photo, css] = await Promise.all([
     loadImage("/passport/paper.jpg"),
     loadImage("/passport/ink.webp"),
-    loadImage(optimized(thumbImage(data.photo), 640)),
+    loadImage(canvasImage(data.photo)),
     fontFace(),
   ]);
 

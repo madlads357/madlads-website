@@ -385,7 +385,7 @@ function TarotCard({ lad, name, number, priority }: { lad: number; name: string;
   return (
     <div className="hz-card">
       <div className="hz-card-art">
-        <Image src={thumbImage(lad)} alt="" fill sizes="(min-width: 768px) 28vw, 60vw" quality={75} className="object-cover" priority={priority} />
+        <Image src={thumbImage(lad)} alt="" fill unoptimized className="object-cover" priority={priority} />
       </div>
       <img className="hz-card-frame" src="/horoscope/card-front.webp" alt="" width={484} height={805} decoding="async" />
       <span className="hz-card-num">{number}</span>

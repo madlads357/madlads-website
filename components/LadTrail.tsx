@@ -2,16 +2,16 @@
 
 import { useRef, type ReactNode } from "react";
 import { ladImage, lads } from "@/data/lads";
-import { optimized } from "@/lib/image-widths";
+import { imageUrl } from "@/lib/image-loader";
 
 // Moving the mouse over the area leaves a trail of Mad Lads that pop in and fade away.
 // Mouse/pen only, off for reduced motion. A small pool of <img> is reused (no React re-render);
 // images are fetched only once the pointer first enters. They are the homepage's own Lads, at a size the
-// marquee already uses: no extra image to convert (random ones from all 9,971 would cost thousands).
+// marquee already uses: often already in the browser's cache.
 const POOL = 14;
 const GAP = 90; // px of pointer travel between two Lads
 
-const src = (id: number) => optimized(ladImage(id), 320);
+const src = (id: number) => imageUrl(ladImage(id), 320);
 const shuffledIds = () => lads.map((l) => ({ id: l.id, at: Math.random() })).sort((a, b) => a.at - b.at).map((l) => l.id);
 
 export function LadTrail({ children, className = "" }: { children: ReactNode; className?: string }) {

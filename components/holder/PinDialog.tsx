@@ -135,7 +135,7 @@ export function PinDialog({ mine, lad, onClose, onChanged }: { mine: MyPin | nul
           <div className="mx-auto md:mx-0" aria-hidden>
             <div className="relative size-28 rounded-full border-[5px] border-white bg-sunken shadow-[0_2px_12px_rgb(17_17_17/0.25)] md:size-32">
               {showIdentity && lad ? (
-                <Image src={thumbImage(lad)} alt="" fill sizes="128px" quality={70} className="rounded-full object-cover object-[50%_20%]" />
+                <Image src={thumbImage(lad)} alt="" fill unoptimized className="rounded-full object-cover object-[50%_20%]" />
               ) : (
                 <span className="absolute inset-0 m-auto size-6 rounded-full border-[3px] border-white bg-red" />
               )}

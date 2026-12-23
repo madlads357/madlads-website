@@ -99,7 +99,7 @@ const sections: LegalSection[] = [
     title: "Other sites and services",
     body: (
       <p>
-        The site links to services we don’t control, like {ext(links.magicEden, "Magic Eden")}, {ext(links.tensor, "Tensor")}, FoxySwap,{" "}
+        The site links to services we don’t control, like {ext(links.magicEden, "Magic Eden")}, {ext(links.tensor, "Tensor")}, {ext(links.openSea, "OpenSea")}, FoxySwap,{" "}
         {ext(links.backpack, "Backpack")}, X, Discord, YouTube and MAD News on Substack. Their own terms and privacy policies apply when you use them, and we
         aren’t responsible for their content or for what happens there.
       </p>

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { DEVICE_WIDTHS, SMALL_WIDTHS } from "./lib/image-widths";
+import widths from "./lib/image-widths.json";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false, // don't advertise the framework
@@ -20,23 +20,11 @@ const nextConfig: NextConfig = {
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
       ],
     },
+    // Our resized pictures (scripts/build-images.mjs): kept a day by the browser, then refreshed in the background.
+    { source: "/img/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }] },
   ],
-  images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [70, 75],
-    // The widths live in lib/image-widths.ts, shared with the code that builds image URLs by hand.
-    deviceSizes: [...DEVICE_WIDTHS],
-    imageSizes: [...SMALL_WIDTHS],
-    // Mad Lads art is loaded on demand by number — never bundled with the site.
-    remotePatterns: [
-      { protocol: "https", hostname: "prod-image-cdn.tensor.trade", pathname: "/images/**" },
-      { protocol: "https", hostname: "madlads.s3.us-west-2.amazonaws.com", pathname: "/images/**" },
-      { protocol: "https", hostname: "madlads.s3.us-west-2.amazonaws.com", pathname: "/honoraries/**" },
-      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }, // YouTube thumbnails (meetup videos)
-      { protocol: "https", hostname: "substackcdn.com", pathname: "/image/**" }, // Mad News covers
-    ],
-    minimumCacheTTL: 60 * 60 * 24 * 30, // Lads never change: cache optimized images for 30 days
-  },
+  // No Vercel image optimizer (its quota ran out): lib/image-loader.ts says where each size comes from.
+  images: { loader: "custom", loaderFile: "./lib/image-loader.ts", deviceSizes: widths.device, imageSizes: widths.small },
 };
 
 export default nextConfig;

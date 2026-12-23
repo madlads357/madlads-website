@@ -9,7 +9,6 @@ import Image from "next/image";
 import type { GeoJSONSource, Map as MapboxMap, Marker, Popup } from "mapbox-gl";
 import type { MapCity, MapData, MapPin, MyPin } from "@/lib/db";
 import { thumbImage } from "@/lib/madlads";
-import { optimized } from "@/lib/image-widths";
 import { PinDialog, countryName } from "./PinDialog";
 
 type PointFeature = { properties: Record<string, unknown> | null; geometry: { coordinates: number[] } }; // what Mapbox hands back for a point
@@ -23,8 +22,6 @@ const BORDER = "#cdbfa6";
 const LABEL = "#8b8171";
 const CITY_LABEL = "#4d473e";
 
-// The pin's Lad as a small round image (Next's image optimizer, so a 400 px thumbnail never goes to a 48 px circle).
-const avatar = (lad: number) => optimized(thumbImage(lad), 160, 70);
 const cityKey = (c: MapCity) => `${c.city}|${c.country}|${c.lat}|${c.lng}`; // by place: two cities can share a name (Portland, US)
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10_000 ? 0 : 1)}k` : String(n));
@@ -179,7 +176,7 @@ export function HolderMap({ token, style, data, mine, lad, canSave }: HolderMapP
         el.type = "button";
         el.className = shown ? "hm-pin" : "hm-dot";
         if (shown) {
-          el.style.backgroundImage = `url(${avatar(pin!.lad!)})`;
+          el.style.backgroundImage = `url(${thumbImage(pin!.lad!)})`;
           el.setAttribute("aria-label", `${pin!.name}, ${pin!.city}`);
         } else el.setAttribute("aria-label", `A holder in ${pin?.city ?? "a city"}`);
         if (pin?.you) el.dataset.you = "";
@@ -543,7 +540,7 @@ export function HolderMap({ token, style, data, mine, lad, canSave }: HolderMapP
                 {/* The pin as others see it: the Lad in a round frame, or the red dot for an anonymous pin */}
                 <span aria-hidden className="relative grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-white bg-sunken shadow-md ring-1 ring-line">
                   {mine.showIdentity && lad ? (
-                    <Image src={thumbImage(lad)} alt="" fill sizes="48px" quality={70} className="rounded-full object-cover object-[50%_20%]" />
+                    <Image src={thumbImage(lad)} alt="" fill unoptimized className="rounded-full object-cover object-[50%_20%]" />
                   ) : (
                     <span className="size-3.5 rounded-full bg-red" />
                   )}
@@ -621,7 +618,7 @@ function PinCard({ pin, onClose }: { pin: MapPin; onClose: () => void }) {
       <div className="flex items-start gap-3">
         {known ? (
           <span className="relative size-14 shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-sunken shadow-md ring-1 ring-line">
-            <Image src={thumbImage(pin.lad!)} alt="" fill sizes="56px" quality={70} className="object-cover object-[50%_20%]" />
+            <Image src={thumbImage(pin.lad!)} alt="" fill unoptimized className="object-cover object-[50%_20%]" />
           </span>
         ) : (
           <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-sunken">

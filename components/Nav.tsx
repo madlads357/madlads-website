@@ -11,7 +11,6 @@ import { links, nav } from "@/data/site";
 import { PHOTO_EVENT, PHOTO_KEY, readHint, type HeaderHint } from "@/lib/auth/hint";
 import { useDismiss } from "@/lib/useDismiss";
 import { thumbImage } from "@/lib/madlads";
-import { optimized } from "@/lib/image-widths";
 
 // Mirrors the Figma "Nav" component: "On Hero" (transparent, white) until the page
 // scrolls, then "On Paper" (cream, ink). Pages without a hero always use "On Paper".
@@ -150,8 +149,7 @@ function Account({ user, light }: { user: HeaderHint; light: boolean }) {
       >
         <span className="relative block size-9 overflow-hidden rounded-full bg-sunken md:size-10">
           {lad && (
-            // Small optimized thumbnail through the site's image optimizer
-            <img src={optimized(thumbImage(lad), 160, 70)} alt="" className="size-full object-cover" />
+            <img src={thumbImage(lad)} alt="" className="size-full object-cover" />
           )}
         </span>
         <span className="hidden max-w-[140px] truncate text-[15px] font-semibold sm:block">{user.name}</span>

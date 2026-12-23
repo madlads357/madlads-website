@@ -246,7 +246,7 @@ export const chapters: Chapter[] = [
       "Nov 13, 2026 — The CFTC registers Backpack Clearing as a DCO",
       "Nov 15–17, 2026 — Breakpoint London, with Armani on the speaker list",
     ],
-    image: { src: "https://madlads.s3.us-west-2.amazonaws.com/images/8420.png", alt: "The MAD King #8420 in golden armor" },
+    image: { src: "/art/originals/lad-8420.webp", alt: "The MAD King #8420 in golden armor" },
     media: [
       {
         kind: "tweet",

@@ -6,7 +6,7 @@ import type { IrlVideo } from "@/data/irl";
 import { useDialogFocus } from "@/lib/useDialogFocus";
 import { CloseIcon } from "./Icons";
 
-// "Lite" YouTube: only the thumbnail loads with the page; the player (and YouTube's
+// "Lite" YouTube: only the thumbnail (our own copy: npm run data:images) loads with the page; the player (and YouTube's
 // ~1 MB of scripts) loads in a lightbox when someone actually presses play.
 // Phones: one row to swipe (like the photo reel above it), instead of 8 videos stacked. Grid from sm up.
 export function VideoGrid({ videos }: { videos: IrlVideo[] }) {
@@ -21,7 +21,7 @@ export function VideoGrid({ videos }: { videos: IrlVideo[] }) {
             <button type="button" onClick={() => setPlaying(v)} className="group flex w-full flex-col gap-3 text-left" aria-label={`Play video: ${v.title}, ${v.where}`}>
               <span className="relative block aspect-video overflow-hidden rounded-xl bg-night ring-1 ring-white/10">
                 <Image
-                  src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`}
+                  src={`/irl/videos/${v.id}.jpg`}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 78vw"

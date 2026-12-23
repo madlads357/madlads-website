@@ -5,8 +5,8 @@ import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { useDialogFocus } from "@/lib/useDialogFocus";
-import { ONE_OF_ONE_TYPES, loadCollection, originalImage, thumbImage, type Collection } from "@/lib/madlads";
-import { optimized } from "@/lib/image-widths";
+import { ONE_OF_ONE_TYPES, largeImage, loadCollection, originalImage, thumbImage, type Collection } from "@/lib/madlads";
+import { king } from "@/data/art";
 import { CloseIcon, SearchIcon } from "./Icons";
 
 const PAGE = 60;
@@ -440,17 +440,15 @@ export function MadLadsExplorer() {
 }
 
 /* ------------------------------------------------------------ Tile */
-// Thumbnail: Tensor's 400×500 render, re-encoded by next/image to a small AVIF/WebP
-// sized to the tile. Falls back to the S3 original if the CDN is unavailable.
-function Thumb({ id, priority, sizes }: { id: number; priority?: boolean; sizes?: string }) {
+// Thumbnail: Tensor's 400×500 render, as it is. Falls back to the S3 original if the CDN is unavailable.
+function Thumb({ id, priority }: { id: number; priority?: boolean }) {
   const [src, setSrc] = useState(thumbImage(id));
   return (
     <Image
       src={src}
       alt={`MAD LADS #${id}`}
       fill
-      sizes={sizes ?? "(min-width: 1536px) 18vw, (min-width: 1280px) 22vw, (min-width: 640px) 30vw, 48vw"}
-      quality={70}
+      unoptimized
       loading={priority ? "eager" : undefined}
       fetchPriority={priority ? "high" : undefined}
       onError={() => src !== originalImage(id) && setSrc(originalImage(id))}
@@ -462,7 +460,7 @@ function Thumb({ id, priority, sizes }: { id: number; priority?: boolean; sizes?
 export function Tile({ id, label, priority, onOpen, compact }: { id: number; label?: string; priority?: boolean; onOpen?: (el: HTMLElement) => void; compact?: boolean }) {
   const body = (
     <>
-      <Thumb id={id} priority={priority} sizes={compact ? "(min-width: 1536px) 12vw, (min-width: 1024px) 16vw, 30vw" : undefined} />
+      <Thumb id={id} priority={priority} />
       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <span className={`absolute bottom-2 left-2 flex items-center gap-1.5 rounded-full bg-white/90 font-semibold text-night shadow-sm backdrop-blur ${compact ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs"}`}>
         #{id}
@@ -494,7 +492,7 @@ function PromoCard() {
       className="group relative isolate flex h-full min-h-[240px] flex-col justify-end overflow-hidden rounded-xl bg-night p-5 text-white ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(17,17,17,0.6)] md:p-7"
     >
       <Image
-        src={originalImage(8420)}
+        src={king.src}
         alt=""
         fill
         sizes="(min-width: 1280px) 40vw, 66vw"
@@ -869,16 +867,12 @@ export function LadDialog({
           onPointerCancel={() => (swipeX.current = null)}
         >
           {/* keyed by Lad: the preview must change with the arrows, not keep the first Lad opened */}
-          <Thumb key={`preview-${id}`} id={id} sizes="(min-width: 768px) 50vw, 100vw" />
-          {/* The large picture (about 80 KB; the original is 5 MB) fades in over the thumbnail. Same size as on the
-              Lad's page, so it is only converted once. If the image server fails, the original is used. */}
+          <Thumb key={`preview-${id}`} id={id} />
+          {/* The large picture (about 230 KB; the original is 5 MB) fades in over the thumbnail. If it fails, the thumbnail stays. */}
           <img
             key={id}
-            src={optimized(originalImage(id), 1200)}
+            src={largeImage(id)}
             alt=""
-            onError={(e) => {
-              if (e.currentTarget.src !== originalImage(id)) e.currentTarget.src = originalImage(id);
-            }}
             onLoad={() => setLoaded(id)}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${loaded === id ? "opacity-100" : "opacity-0"}`}
           />
