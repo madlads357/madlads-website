@@ -187,7 +187,7 @@ function NoLads({ session, hots }: { session: HolderSession; hots: string[] }) {
                 className="relative -mr-3 transition hover:z-10 hover:-translate-y-1 max-sm:nth-[n+11]:hidden sm:max-xl:nth-[n+13]:hidden"
                 style={{ rotate: `${TILT[i % TILT.length]}deg` }}
               >
-                <Link href={`/madlads/${id}`} className="relative block aspect-square w-full overflow-hidden rounded-xl bg-sunken ring-4 ring-surface">
+                <Link href={`/madlads/${id}`} prefetch={false} className="relative block aspect-square w-full overflow-hidden rounded-xl bg-sunken ring-4 ring-surface">
                   <Image src={thumbImage(id)} alt={`MAD LADS #${id}`} fill unoptimized className="object-cover" />
                 </Link>
               </li>

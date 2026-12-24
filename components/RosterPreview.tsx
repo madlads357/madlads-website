@@ -68,7 +68,7 @@ export function RosterPreview() {
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-5">
         {shown.map((l, i) => (
           <li key={l.id} className="reveal" style={{ "--i": i % 5 } as CSSProperties}>
-            {/* no prefetch: 20 pages would be built on the server for every visitor who scrolls by */}
+            {/* no prefetch: 20 calls to the server for every visitor who scrolls by */}
             <Link href={`/madlads/${l.id}`} prefetch={false} className="group relative block aspect-[4/5] overflow-hidden rounded-[4px] bg-sunken">
               <Image
                 src={ladImage(l.id)}

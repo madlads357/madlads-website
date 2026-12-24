@@ -10,13 +10,12 @@ import { ONE_OF_ONE_TYPES, largeImage, originalImage, thumbImage } from "@/lib/m
 import { collection, ladTraits, mintOf, similarLads } from "@/lib/madlads-server";
 import { itemOnMagicEden, itemOnOpenSea, itemOnTensor } from "@/data/site";
 
-// One Lad's own page: /madlads/4144. Built the first time it is visited, then served ready-made.
+// One Lad's own page: /madlads/4144. Made on each visit (about 20 ms, no database).
 // Shareable (its own preview image) and findable ("Mad Lad 4144" in search results).
+// No generateStaticParams on purpose: it would store all 9,971 pages in Vercel's ISR cache, again after every
+// deployment, and one crawler reading the sitemap would use up the free monthly writes. For the same reason,
+// links to these pages have prefetch={false}: each prefetch is a call to the server.
 type Props = { params: Promise<{ id: string }> };
-
-export function generateStaticParams() {
-  return []; // 9,971 pages: none at build time, each on its first visit
-}
 
 const traitHref = (t: { name: string; value: string }) => `/madlads?${new URLSearchParams({ [t.name.toLowerCase()]: t.value })}`;
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -131,14 +130,14 @@ export default async function LadPage({ params }: Props) {
 
             <nav aria-label="Other LADS" className="flex justify-between border-t border-line pt-6 text-sm font-semibold">
               {prev ? (
-                <Link href={`/madlads/${prev}`} className="hover:text-accent">
+                <Link href={`/madlads/${prev}`} prefetch={false} className="hover:text-accent">
                   ← #{prev}
                 </Link>
               ) : (
                 <span />
               )}
               {next && (
-                <Link href={`/madlads/${next}`} className="hover:text-accent">
+                <Link href={`/madlads/${next}`} prefetch={false} className="hover:text-accent">
                   #{next} →
                 </Link>
               )}

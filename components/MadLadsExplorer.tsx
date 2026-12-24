@@ -931,7 +931,7 @@ export function LadDialog({
               <span className="hidden pointer-coarse:inline">Tip: swipe the picture to browse, tap outside to close.{onFilter && " Tap a trait to see every LAD that has it."}</span>
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-accent">
-              <Link href={`/madlads/${id}`} className="underline underline-offset-4">
+              <Link href={`/madlads/${id}`} prefetch={false} className="underline underline-offset-4">
                 This Lad’s page →
               </Link>
               <a href={originalImage(id)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
